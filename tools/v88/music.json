@@ -1,0 +1,86 @@
+{
+ "magcheck": {
+  "was": "beach",
+  "stage": "mag_check",
+  "bpm": 124,
+  "from": 41.517,
+  "to": 87.144,
+  "end": 115.6,
+  "song": "650e0397-db1f-419b-a783-04b17f19c4e2",
+  "loop_take": "06aae6fa-ca58-4a3b-85ff-b0dc955a6fbc",
+  "audio": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/1042f8ba-2c2f-47b3-be12-8da02f66abe6/9bcbbd9f-7d9e-4b71-9e48-5a2f316b59cf/mbc-mag-check-loop.mp3",
+  "library_name": "mbc-mag-check (loop)"
+ },
+ "magstrip": {
+  "was": "club",
+  "stage": "mag_strip",
+  "bpm": 128,
+  "from": 40.658,
+  "to": 95.732,
+  "end": 125.1,
+  "song": "deacfc15-d90a-4026-ba8f-8156565cbee4",
+  "loop_take": "e2418ad4-fec8-4cb3-a028-1b69540e70a5",
+  "audio": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/1042f8ba-2c2f-47b3-be12-8da02f66abe6/e451d1bc-1325-440a-9a56-087a09b6c7f8/mbc-mag-strip-loop.mp3",
+  "library_name": "mbc-mag-strip (loop)"
+ },
+ "magkelly": {
+  "was": "lockdown",
+  "stage": "mag_kelly",
+  "bpm": 130,
+  "from": 39.915,
+  "to": 100.672,
+  "end": 131.2,
+  "song": "1b5c7e50-ee20-4b37-82ad-025eb1339c82",
+  "loop_take": "44473555-c365-45ab-9584-d77f1a94b058",
+  "audio": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/1042f8ba-2c2f-47b3-be12-8da02f66abe6/8f65c4fe-9ec5-4c05-9191-b49911256ac1/mbc-mag-kelly-take-2-loop.mp3",
+  "library_name": "mbc-mag-kelly (take 2) (loop)"
+ },
+ "magtim": {
+  "was": "deepcover",
+  "stage": "mag_tim",
+  "bpm": 132,
+  "from": 35.434,
+  "to": 107.687,
+  "end": 143.1,
+  "song": "d24f68bc-d5cf-4665-8b70-5f9bb4925018",
+  "loop_take": "a2286d63-c7ea-489e-a7d5-08b85d02cf1e",
+  "audio": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/1042f8ba-2c2f-47b3-be12-8da02f66abe6/1dbd188d-145b-426b-8740-0db9303c3d65/mbc-mag-tim-loop.mp3",
+  "library_name": "mbc-mag-tim (loop)"
+ },
+ "magseb": {
+  "was": "codered",
+  "stage": "mag_seb",
+  "bpm": 140,
+  "from": 34.064,
+  "to": 88.981,
+  "end": 124.9,
+  "song": "85069542-eb04-473b-a1c3-799934b09d3d",
+  "loop_take": "5d9bde36-f7d7-4996-a5aa-bed7effdc7ed",
+  "audio": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/1042f8ba-2c2f-47b3-be12-8da02f66abe6/c8160ead-3600-46c6-b90c-40feea6ea3e6/mbc-mag-seb-loop.mp3",
+  "library_name": "mbc-mag-seb (loop)"
+ },
+ "magroof": {
+  "was": "heist",
+  "stage": "mag_roof",
+  "bpm": 138,
+  "from": 44.35,
+  "to": 127.813,
+  "end": 153.2,
+  "song": "c3f8c22b-f31e-4340-8ffd-f365057caa84",
+  "loop_take": "9899bdce-7977-40aa-bd6b-f4073a0758e7",
+  "audio": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/1042f8ba-2c2f-47b3-be12-8da02f66abe6/1cf9950e-3ab5-4c99-b3fb-67d0e40309d0/mbc-mag-roof-loop.mp3",
+  "library_name": "mbc-mag-roof (loop)"
+ },
+ "magboss": {
+  "was": "boss2006",
+  "stage": "every Magaluf boss",
+  "bpm": 150,
+  "from": 34.435,
+  "to": 92.044,
+  "end": 127.5,
+  "song": "0c2c48f9-9218-4645-92bb-2f0703007939",
+  "loop_take": "1297058a-82ec-4dcb-8438-39dea13e405d",
+  "audio": "https://backblaze.pixellab.ai/file/pixellab-characters/audio/1042f8ba-2c2f-47b3-be12-8da02f66abe6/1418addd-3c72-45b5-ba18-fc8716f1c90b/mbc-mag-boss-loop.mp3",
+  "library_name": "mbc-mag-boss (loop)"
+ }
+}

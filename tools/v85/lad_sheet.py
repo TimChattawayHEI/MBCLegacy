@@ -45,6 +45,20 @@ LADS = {
                         'kick': {'pre': [3, 4], 'hit': 6, 'post': [8, 9, 10]}, 'backkick': {'pre': [3, 4], 'hit': 6, 'post': [8, 9, 10]}}},
     'ash': {'skip': {'jab': [2], 'hook': [2], 'hurt': [1], 'hurt2': [1], 'knockdown': [1, 2, 3]},
             'frames': {'knee': {'pre': [1, 2, 3], 'hit': 4, 'post': [6, 7, 8]}, 'fall': [4, 5, 6, 8]}},
+    'timpants': {'src': {'grab': 'q_knee'}, 'skip': {'hurt': [1, 2, 3], 'hurt2': [2], 'idle': [], 'hook': [9, 10]},   # Version 87: Tim in his pants (Magaluf 2012)
+                 'frames': {'knee': {'pre': [1, 2], 'hit': 3, 'post': [5, 7, 8]}}},
+    'timu': {'src': {'grab': 'q_knee'}, 'skip': {'hurt': [1], 'hurt2': [1, 2, 3], 'swing': [5, 6], 'bat': [12]}, 'frames': {'hook': {'pre': [1, 2, 3], 'hit': 10, 'post': [11, 12]}, 'swing': {'pre': [1, 2, 3], 'hit': 4, 'post': [7, 9, 12]}}},   # Version 88: school uniform
+    'sebu': {'src': {'grab': 'q_knee'}, 'skip': {'throw': [7, 8]}},   # Version 88: school uniform (jab is the cross, quicker)
+    'kellyu': {'src': {'grab': 'q_knee', 'swing': 'q_cross'}, 'skip': {'special': [9, 10]},   # Version 88: school uniform (her swing is the big cross: every overhead take came out holding something)
+               'frames': {'spHold': [1, 2, 3, 4, 5, 6], 'spBlow': [7, 8, 11, 12, 12]}},
+    'marcu': {'src': {'grab': 'q_knee', 'swing': 'q_cross'}, 'skip': {'knockdown': [1, 2, 3, 4]}},   # Version 88: school uniform (jab and swing are the cross)
+    'byronu': {'src': {'grab': 'q_knee', 'swing': 'q_cross', 'jab': 'q_cross'}, 'skip': {'hurt': [1, 2, 3], 'hurt2': [1, 2, 3, 4], 'knockdown': [2, 3], 'dash': [7, 8, 9]}, 'frames': {'dash': {'pre': [2, 4], 'hit': 6, 'post': [10, 11, 12]}}},   # Version 88: school uniform (hit flashes left out)
+    'samu': {'src': {'grab': 'q_knee', 'swing': 'q_cross'}, 'skip': {'hurt': [1, 2, 3], 'knockdown': [1, 2, 3]}},   # Version 88: school uniform (jab is the cross)
+    'pearcyu': {'src': {'grab': 'q_knee', 'swing': 'q_cross'}, 'skip': {'hurt': [1, 2, 3, 4]}},   # Version 88: school uniform (jab is the cross)
+    'thetu': {'src': {'grab': 'q_knee', 'swing': 'q_cross'}, 'skip': {'knockdown': [2, 3]}, 'frames': {'knee': {'pre': [1, 2, 3], 'hit': 4, 'post': [5, 6, 7]}}},   # Version 88: school uniform (jab is the cross)
+    'ashu': {'src': {'grab': 'q_knee', 'swing': 'q_cross'}, 'skip': {'knockdown': [2, 3, 4]}},   # Version 88: school uniform (jab is the cross)
+    'timb': {'src': {'grab': 'q_knee', 'swing': 'q_cross'}, 'skip': {'idle': [8], 'hurt': [1, 2, 3], 'hurt2': [2, 3], 'knockdown': [1, 2, 3, 4]}},   # Version 88: Tim with his blazer off (Down to Your Pants)
+    'tims': {'src': {'grab': 'q_knee', 'swing': 'q_cross'}, 'skip': {'hurt': [1, 2, 3], 'knockdown': [1, 2, 3]}},   # Version 88: Tim bare-chested in his school trousers
     'byron': {'skip': {'swing': [5], 'knockdown': [3], 'dash': [1]},
               'frames': {'knee': {'pre': [2, 3, 4], 'hit': 5, 'post': [6, 7, 8]}}},
 }
@@ -167,7 +181,7 @@ def picks(lad, info, skip, cfg):
         F[row] = {'pre': evenly(pre, 3), 'hit': hit, 'post': evenly(post, 3)}
     # knockdown: falling until he's flat, lying, then getting up
     kd = ok('knockdown'); hs = {i: info['knockdown'][i]['h'] for i in kd}; stand = info['knockdown'][0]['h']
-    flat = [i for i in kd if hs[i] < stand * 0.45]
+    flat = [i for i in kd if hs[i] < stand * 0.45] or [i for i in kd if hs[i] <= min(hs.values()) + 2]   # a short lad lying down can stand taller than 45%
     first_flat, last_flat = flat[0], flat[-1]
     F['fall'] = [i for i in kd if i < first_flat] + [first_flat]
     F['lie'] = flat[len(flat) // 2]

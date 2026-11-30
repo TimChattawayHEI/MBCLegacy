@@ -457,17 +457,43 @@ Byron's stag do, June 2012: a new chapter between Nightlife 2006 and Carp Diem. 
 - [x] How it's built: `tools/v86/mag2012.js`, patched in by `tools/v86_build.py` (re-runnable). Test `tools/v86/test.py` plays the chapter through with a bot (every place, the Rep's megaphone, detention, ON AIR, the ring-outs, no page errors, no missing files). Passes; Orpington and the run back still pass
 - [ ] Tim: play CHECK-IN and SCHOOL DISCO on a phone and say what feels off (too easy, the ring-out edge, the megaphone, ON AIR)
 
-### Next: the split and the roof
-- [ ] 3a. Billy No Mates (Kelly, then Marc): strangers fight with him until their drinks run out, pants Tim runs past the window, meets Marc, MC clash (backdrop `bar` ready)
-- [ ] 3b. Down to Your Pants (Tim): clothes as armour, runs past Kelly's bar, THE TAXI RANK (double the fare off your tab) (backdrop `taxi` ready, comic `ptaxi`)
-- [ ] 3c. Lost Property (Seb, Sam, Pearcy): back up the hill, the wallet's gone, Seb's rage builds, the butter knife
-- [ ] 4. Rooftop Rampage: as Seb, the rampage across walkways and roofs; as anyone else, chase him and calm him down (rage bar, not health); miss a jump and land in the pool; Sam finds the wallet (backdrops `poolnight`, `walkway`, `roof` ready, comics `proof`, `pwallet`)
-- [ ] Canon-locking the split stories to their lads (the player's lad comes back for the roof)
-- [ ] WHERE'S THE STAG?: Byron glimpsed once in each split story; Tim to write where he was all night
-- [ ] PixelLab: the hotel at 4am (Dressing Gown, Night Porter, Security), the rival MC, taxi drivers' cabs; the Rep, Crawl Leader and Headmaster's attacks could swing harder (re-roll)
-- [ ] School uniform for all nine lads (the unlock): Seb (uniform frame, TV pose, idle, walk) and Tim (frame, idle, walk) started; 21 rows each still to do, then the other seven; Tim's undress frames (blazer off, shirt off, pants)
-- [ ] Boss card art for the Rep, the Crawl Leader and the Headmaster (Meshy, like V74); the chapter's own music (PixelLab, house style); a trophy for the chapter
-- [ ] BlackBerry-era phone screen for the 2012 chats (they use the modern one for now)
+### Version 87 (30 November): every stage scrolls, the split stories and the roof
+- [x] Tim's feedback on V86: the stages jumped screen to screen; now every Magaluf stage scrolls like Orpington's first level (and the Version 64 stages): one long Meshy picture each, the V86 paintings carried on to the right (`tools/v86/longbg.py`, panels in `tools/v64/img/mag_*`, `tools/v64/meshy_bg.py` -> `web/bg/meshy/mag_*`)
+- [x] Tim's feedback: people stood up on the walls and sunbeds ("flying"). Each floor now starts where the painted buildings meet the ground; Check-in has two floors, the street and then the pool deck
+- [x] Tim's feedback: the Shot Girl's legs were cut off (her rows were drawn cropped at the hips, so she also looked bigger). Redrawn full length
+- [x] 3a. BILLY NO MATES (Kelly; player two online is Marc): strangers adopt Kelly and fight beside him until their pints run out; Tim in his pants runs past the window; Marc turns up; boss MC EGO, the MC clash (hit on the beat to win the crowd, win it and he's booed off; his bars roll along the floor)
+- [x] 3b. DOWN TO YOUR PANTS (Tim): the uniform is armour (blazer, tie, shirt, trousers go one by one), then Tim in his pants (a full new lad sheet, `timpants`); Kelly glimpsed in a bar with strangers; THE TAXI RANK: two cabs drive off, the third takes double the fare off your pub tab (or an IOU)
+- [x] 3c. LOST PROPERTY (Seb; player two online is Sam): Sam and Pearcy alongside, back up the hill to the Inn; Seb's RAGE bar fills (hits and time), then he rages; the butter knife at the Inn
+- [x] 4. ROOFTOP RAMPAGE (your own lad back): the 4am hotel crowd (Dressing Gown, Night Porter, Security); gaps between the roofs (miss the jump: SPLASH into the pool and back to the edge); boss SEB in his school uniform (rants to win back his rage, leaps across in the TV pose, the knife bends); played as Seb, the boss is the HEAD OF SECURITY. Ends with the wallet comic and chat
+- [x] Canon-locking: each split story swaps in its own lads for the stage; the roof gives your lad back
+- [x] WHERE'S THE STAG?: Byron walks past with a different gang in each split story; get close to spot him (+1500, counted 1/3, 2/3, 3/3)
+- [x] Comic pages ptaxi, proof, pwallet in; chats for each story (Tim's time stamps); school uniform unlock flag set at the end of the roof (`settings.magUniform`)
+- [x] Test `tools/v86/test.py` plays all six stages with a bot and checks each scrolls
+- [ ] Tim: play it on a phone. Things to judge: the floor heights, the strangers, the clothes coming off, the taxi, the gaps on the roof, the MC clash's beat ring
+- [ ] Tim: where was Byron all night? (the last chat line is a placeholder; a comic page for it too)
+- [ ] Tim: check the new Meshy panels (some repeat a shop or the hotel hut; the bar's window appears twice)
+- [x] The Shot Girl's new walk barely moved her legs: re-rolled (V88)
+- [x] The OUTFIT toggle: school uniform sheets for Tim, Seb, Kelly and Marc (V88, see below)
+- [x] Uniform sheets for the other five lads: Byron, Pearcy, Sam, Thet, Ash (V88), so all nine lads have one
+- [x] Tim's blazer-off and shirt-off looks (V88): two more full sheets, `timb` (shirt and tie) and `tims` (bare-chested), so the strip-down goes uniform, shirt and tie, bare chest, pants
+- [x] Trophies: AS SEEN ON TV, DOUBLE FARE, WHERE'S THE STAG?, LOST PROPERTY, BARE MINIMUM, MC MISTRE (V88)
+- [ ] The taxi rank and the MC clash as pub cabinets
+- [x] Boss card art for the Rep, the Crawl Leader, the Headmaster, MC Ego and the Head of Security (V88)
+- [ ] Seb's boss card (Meshy's sign-in ran out half way: `meshy auth login`, then `python3 tools/v86/bosscards.py --make`, then add `'SEB (RAGING)': 'mseb'` to BOSS_ART in mag2012.js)
+- [x] The chapter's own music (V88): seven PixelLab tracks (a stage theme each, plus a Magaluf boss theme), made into loops and wired in (`MAG_MUSIC`, `tools/v88/music.json`)
+- [ ] Tim: download the seven loops from the PixelLab music library into `web/music/v88/` (names and file names in `tools/v88/MUSIC.md`). PixelLab's file host is blocked from Claude's sessions. Until each file is there, its stage plays the track it had before
+- [ ] Once the files are in: match their loudness to the Version 85 tracks, and find the first beat of Kelly's track so the MC clash's beat ring follows it
+- [x] BlackBerry-era phone screen for the 2012 chats; the present-day group chat comes first (V88)
+
+### Version 88 (30 November): Magaluf's neon, trophies, BlackBerry chats and the school uniform
+- [x] Dynamic lighting for every Magaluf stage (`tools/v86/maglight.js`, `tools/v86/lights.py`): the neon signs and lamps are found in the paintings and glow on their own layers (steady, buzzing, chasing), the night stages are dimmed so the neon carries them, the signs spill colour on the pavement, the club has beams and a mirror ball, the TV crew has a camera light, the taxis have headlights, and the lads and foes pick up the colour of the lights they walk past
+- [x] Six trophies for the chapter; finishing it unlocks the school uniform
+- [x] The 2012 chats on a BlackBerry (BBM, its keyboard and the time of night), opened by today's group chat
+- [x] School uniform sheets for all nine lads: `timu`, `sebu`, `kellyu`, `marcu`, `byronu`, `samu`, `pearcyu`, `thetu`, `ashu` (`tools/v85/lad_sheet.py`, rows in `tools/v85/src/<lad>u`). Byron's stag cameo walks past in his too. The lads wear them on the night stages of Magaluf, and everywhere once OUTFIT is set to SCHOOL UNIFORM (in settings, after finishing the chapter). A lad in uniform still draws his weapon
+- [x] Boss intro cards: the Rep, the Crawl Leader, the Headmaster, MC Ego, the Head of Security
+- [x] Every lad's special and second move redrawn in uniform (V88), so nobody flashes out of it any more
+- [ ] The jabs kept turning the lads' backs to the camera, so most of them reuse the cross as the jab (only Tim and Kelly have their own). Re-roll a proper jab if it looks samey
+- [ ] Tim: the uniforms on a phone, and the neon (too strong, too weak?)
 
 ## Carried over from the build plan
 
