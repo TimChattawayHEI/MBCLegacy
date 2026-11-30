@@ -1705,5 +1705,325 @@
   "stance": "https://backblaze.pixellab.ai/file/pixellab-characters/1042f8ba-2c2f-47b3-be12-8da02f66abe6/be428fc7-7ff1-46a0-aa8e-f1d164824138/animations/711fa4b4-bde8-4b1f-82a4-9af60383bd4d/east/8.png",
   "status": "done",
   "notes": "glowsticks"
+ },
+ "mbucket": {
+  "id": "222b8a65-0682-422f-95a7-c90ea5d5fec2",
+  "kinds": [
+   "mbucket"
+  ],
+  "h": 60,
+  "old_rows": [
+   "idle",
+   "walk",
+   "attack",
+   "hurt",
+   "knockdown"
+  ],
+  "aa": false,
+  "c2": false,
+  "shot": null,
+  "weapon": null,
+  "ai": "melee",
+  "boss": false,
+  "stance": null,
+  "status": "done",
+  "notes": "Magaluf 2012 (V86): swings his cocktail bucket"
+ },
+ "mhen": {
+  "id": "bbf817e8-9b95-4cee-ac36-ee4c97bddf87",
+  "kinds": [
+   "mhen"
+  ],
+  "h": 60,
+  "old_rows": [
+   "idle",
+   "walk",
+   "attack",
+   "hurt",
+   "knockdown"
+  ],
+  "aa": false,
+  "c2": false,
+  "shot": null,
+  "weapon": null,
+  "ai": "melee",
+  "boss": false,
+  "stance": null,
+  "status": "done",
+  "notes": "Magaluf 2012 (V86): slap flurry"
+ },
+ "mtout": {
+  "id": "33504e45-ccf9-420d-9480-f5a296cbf397",
+  "kinds": [
+   "mtout"
+  ],
+  "h": 60,
+  "old_rows": [
+   "idle",
+   "walk",
+   "attack",
+   "hurt",
+   "knockdown"
+  ],
+  "aa": false,
+  "c2": false,
+  "shot": null,
+  "weapon": null,
+  "ai": "melee",
+  "boss": false,
+  "stance": null,
+  "status": "done",
+  "notes": "Magaluf 2012 (V86): grab and yank"
+ },
+ "mlilo": {
+  "id": "db5c1145-6e46-461b-b90a-69957bea10b0",
+  "kinds": [
+   "mlilo"
+  ],
+  "h": 60,
+  "old_rows": [
+   "idle",
+   "walk",
+   "attack",
+   "hurt",
+   "knockdown"
+  ],
+  "aa": false,
+  "c2": false,
+  "shot": null,
+  "weapon": null,
+  "ai": "melee",
+  "boss": false,
+  "stance": null,
+  "status": "done",
+  "notes": "Magaluf 2012 (V86): inflatable flamingo bonk"
+ },
+ "mtowel": {
+  "id": "14e18852-650f-4bf3-932e-79cd5b1180e6",
+  "kinds": [
+   "mtowel"
+  ],
+  "h": 60,
+  "old_rows": [
+   "idle",
+   "walk",
+   "attack",
+   "hurt",
+   "knockdown"
+  ],
+  "aa": false,
+  "c2": false,
+  "shot": null,
+  "weapon": null,
+  "ai": "melee",
+  "boss": false,
+  "stance": null,
+  "status": "done",
+  "notes": "Magaluf 2012 (V86): towel whip"
+ },
+ "mdisco": {
+  "id": "85d94804-f517-4cba-9bc0-cdf1eee3e7a6",
+  "kinds": [
+   "mdisco"
+  ],
+  "h": 60,
+  "old_rows": [
+   "idle",
+   "walk",
+   "attack",
+   "hurt",
+   "knockdown"
+  ],
+  "aa": false,
+  "c2": false,
+  "shot": null,
+  "weapon": null,
+  "ai": "melee",
+  "boss": false,
+  "stance": null,
+  "status": "done",
+  "notes": "Magaluf 2012 (V86): backpack swing"
+ },
+ "mdiscog": {
+  "id": "4fd07a60-c8a4-4f4c-9bfe-80ccba4a263e",
+  "kinds": [
+   "mdiscog"
+  ],
+  "h": 60,
+  "old_rows": [
+   "idle",
+   "walk",
+   "attack",
+   "hurt",
+   "knockdown"
+  ],
+  "aa": false,
+  "c2": false,
+  "shot": null,
+  "weapon": null,
+  "ai": "melee",
+  "boss": false,
+  "stance": null,
+  "status": "done",
+  "notes": "Magaluf 2012 (V86): hopping kick"
+ },
+ "mshot": {
+  "id": "211d7028-d548-420e-849d-09c8ebf18f75",
+  "kinds": [
+   "mshot"
+  ],
+  "h": 60,
+  "old_rows": [
+   "idle",
+   "walk",
+   "attack",
+   "hurt",
+   "knockdown",
+   "throw"
+  ],
+  "aa": false,
+  "c2": false,
+  "shot": null,
+  "weapon": null,
+  "ai": "melee",
+  "boss": false,
+  "stance": null,
+  "status": "done",
+  "notes": "Magaluf 2012 (V86): slap; throw lobs a shot"
+ },
+ "mstag": {
+  "id": "6f25a5b2-b4fe-4a3b-84be-7a2fce84860e",
+  "kinds": [
+   "mstag"
+  ],
+  "h": 60,
+  "old_rows": [
+   "idle",
+   "walk",
+   "attack",
+   "hurt",
+   "knockdown"
+  ],
+  "aa": false,
+  "c2": false,
+  "shot": null,
+  "weapon": null,
+  "ai": "melee",
+  "boss": false,
+  "stance": null,
+  "status": "done",
+  "notes": "Magaluf 2012 (V86): drunken haymaker"
+ },
+ "mrep": {
+  "id": "97ce9225-8453-41f3-8088-47fcdef72ed0",
+  "kinds": [
+   "mrep"
+  ],
+  "h": 60,
+  "old_rows": [
+   "idle",
+   "walk",
+   "attack",
+   "hurt",
+   "knockdown",
+   "shout"
+  ],
+  "aa": false,
+  "c2": false,
+  "shot": null,
+  "weapon": null,
+  "ai": "melee",
+  "boss": true,
+  "stance": null,
+  "status": "done",
+  "notes": "Magaluf 2012 (V86): boss: megaphone club; shout blast"
+ },
+ "mhead": {
+  "id": "bb01a747-20f0-45f1-99ca-fbca3f701e21",
+  "kinds": [
+   "mhead"
+  ],
+  "h": 60,
+  "old_rows": [
+   "idle",
+   "walk",
+   "attack",
+   "hurt",
+   "knockdown",
+   "detention"
+  ],
+  "aa": false,
+  "c2": false,
+  "shot": null,
+  "weapon": null,
+  "ai": "melee",
+  "boss": true,
+  "stance": null,
+  "status": "done",
+  "notes": "Magaluf 2012 (V86): boss: ruler whack; detention stun"
+ },
+ "mcrawl": {
+  "id": "02884e65-4809-4c37-a26c-fdfb327be761",
+  "kinds": [
+   "mcrawl"
+  ],
+  "h": 60,
+  "old_rows": [
+   "idle",
+   "walk",
+   "attack",
+   "hurt",
+   "knockdown",
+   "rally"
+  ],
+  "aa": false,
+  "c2": false,
+  "shot": null,
+  "weapon": null,
+  "ai": "melee",
+  "boss": true,
+  "stance": null,
+  "status": "done",
+  "notes": "Magaluf 2012 (V86): mid-boss: flag sweep; rally"
+ },
+ "mcam": {
+  "id": "0a1500c6-0ca4-419e-a9cf-d210d2eb2cbd",
+  "kinds": [
+   "mcam"
+  ],
+  "h": 60,
+  "old_rows": [
+   "idle",
+   "walk"
+  ],
+  "aa": false,
+  "c2": false,
+  "shot": null,
+  "weapon": null,
+  "ai": null,
+  "boss": false,
+  "stance": null,
+  "status": "done",
+  "notes": "Magaluf 2012 (V86): the TV crew, never fights"
+ },
+ "mpres": {
+  "id": "b76aa0c4-4056-4857-a0b9-6def4aa0821e",
+  "kinds": [
+   "mpres"
+  ],
+  "h": 60,
+  "old_rows": [
+   "idle",
+   "walk"
+  ],
+  "aa": false,
+  "c2": false,
+  "shot": null,
+  "weapon": null,
+  "ai": null,
+  "boss": false,
+  "stance": null,
+  "status": "done",
+  "notes": "Magaluf 2012 (V86): the TV crew, never fights"
  }
 }
