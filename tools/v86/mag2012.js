@@ -55,6 +55,108 @@ Object.assign(FOES, {
     lines: ['Radio check!', 'Backup to the roof!', 'You are barred. From the island.', 'Down. NOW.'], tick: (b, dt, rage) => magSecBoss(b, dt, rage) },
 });
 ['mrep', 'mhead', 'mcrawl', 'mmc', 'mseb', 'msecboss'].forEach(k => NO_EXTRA.add(k));
+// Version 88: Tim's feedback, "boss fights are just hit a bunch, get knocked down, rinse repeat". Every Magaluf boss now
+// has three things on top of his own moves (magBossLayer, run before them):
+// - a guard: land six hits on him inside two and a half seconds and he covers up (BLOCKED!, hits do nothing), then
+//   shoves out in front of him. Back off or jump when you see it; throws, jump attacks and specials still get through
+//   the moment the guard drops. Mashing stops working; his openings (a missed move, a daze) are where the damage goes.
+// - SECOND WIND at half health: he stops, glows and stamps a shock ring out across the floor (jump it), and from then on
+// - his rain (things thrown up that land on rings marked round you: move off them) and, for most, a big leap at you
+//   (the shadow shows where he lands; if he lands on nobody he's stuck, dazed, for a free beating).
+const MAG_BOSS_FX = {
+  mrep: { rain: 'BEACH BALLS!', rainLine: 'INFLATABLES, EVERYONE!', leap: 'BELLY FLOP!', leapLine: 'CANNONBALL!' },
+  mhead: { rain: 'BOARD RUBBERS!', rainLine: 'HEADS DOWN!', leap: null },
+  mmc: { rain: 'BOTTLES!', rainLine: 'CROWD! GET HIM!', leap: 'STAGE DIVE!', leapLine: 'CATCH ME!' },
+  mseb: { rain: 'SUITCASE!', rainLine: 'HAVE MY SOCKS!', leap: null },
+  msecboss: { rain: 'RADIOS!', rainLine: 'ALL UNITS!', leap: 'BODY SLAM!', leapLine: 'DOWN. NOW.' },
+};
+['mrep', 'mhead', 'mmc', 'mseb', 'msecboss'].forEach(k => {
+  const d = FOES[k]; if (!d || !d.tick) return; const own = d.tick;
+  d.tick = (b, dt, rage) => magBossLayer(b, dt, rage) || own(b, dt, rage);
+});
+function magBossLayer(b, dt, rage) {
+  if (!magOn() || b.state === 'beaten' || b.state === 'enter' || b.state === 'down' || b.state === 'getup') return false;
+  const fx = MAG_BOSS_FX[b.kind] || MAG_BOSS_FX.mrep, p = player, dx = Math.abs(p.x - b.x), dy = Math.abs(p.y - b.y);
+  const faceP = () => { if (Math.abs(p.x - b.x) > 8) b.face = Math.sign(p.x - b.x); };
+  if (b.magGuardT > 0) b.magGuardT -= dt;
+  if (b.magRainCd > 0) b.magRainCd -= dt; if (b.magLeapCd > 0) b.magLeapCd -= dt;
+  // second wind, once
+  if (!b.magP2 && b.hp < b.maxHp * 0.5 && b.dazedT <= 0 && !/^mleap|^mguard|^mcounter/.test(b.state)) {
+    b.magP2 = true; b.state = 'mwind2'; b.t = 0; b.vx = b.vy = 0; b.inv = 1.4; b.magRainCd = 1.6; b.magLeapCd = 4;
+    popWord(b.x, b.y, 230, 'SECOND WIND!', true); say(b, pick(['RIGHT. NOW I\'M ANGRY.', "That's IT.", 'ROUND TWO.']), 2, true); sfx('special'); addShake(5);
+    return true;
+  }
+  switch (b.state) {
+    case 'mwind2':
+      b.vx = b.vy = 0; if (chance(dt * 20)) parts.push({ k: 'ring', x: b.x, y: b.y, z: 60, face: 1, t: 0, life: 0.5, col: '255,120,60' });
+      if (b.t > 0.9) { b.state = 'rest'; b.t = 0; b.cool = 0.8; b.fx.push({ k: 'shock', x: b.x, y: b.y, r: 30, t: 0, life: 0.9 }); sfx('boom'); addShake(8); popWord(b.x, b.y, 180, '! JUMP !', true); }
+      return true;
+    case 'mguard':   // covering up: hits bounce off (applyHit below), then the shove
+      b.vx = b.vy = 0; faceP();
+      if (b.magGuardT <= 0) { b.state = 'mcounter'; b.t = 0; sfx('swing'); popWord(b.x + b.face * 50, b.y, 170, 'SHOVE!', false); }
+      return true;
+    case 'mcounter':
+      b.vx = b.face * 260 * Math.max(0, 1 - b.t * 3); b.vy = 0;
+      if (!b.hitP && b.t > 0.05 && b.t < 0.3 && pHittable(30) && (p.x - b.x) * b.face > -10 && dx < 120 && dy < 34) { b.hitP = true; hitP(b, 9, b.face, true, 420); }
+      if (b.t > 0.45) { b.state = 'rest'; b.t = 0; b.cool = 0.6; b.hitP = false; }
+      return true;
+    case 'mrainWind':
+      b.vx = b.vy = 0; faceP();
+      if (b.t > 0.6 * D().wind) {
+        b.state = 'mrain'; b.t = 0; sfx('throw'); popWord(b.x, b.y, 200, fx.rain, true);
+        const n = rage ? 6 : 4;
+        for (let i = 0; i < n; i++) {
+          const a = i / n * Math.PI * 2 + rand(-0.3, 0.3), r = i === 0 ? 0 : rand(50, 120);
+          hazards.push({ kind: 'skyball', hostile: true, x: clamp(p.x + Math.cos(a) * r, cam.x + 40, cam.x + W - 40), y: clamp(p.y + Math.sin(a) * r * 0.4, FT + 6, FB - 6), sx: b.x, t: -i * 0.14, fall: 0.95, pw: 1 });
+        }
+      }
+      return true;
+    case 'mrain': b.vx = b.vy = 0; if (b.t > 1.1) { b.state = 'rest'; b.t = 0; b.cool = 0.7; } return true;   // arms up, wide open
+    case 'mleapWind':
+      b.vx = b.vy = 0; faceP();
+      if (b.t > 0.55 * D().wind) { const fl = 0.8; b.state = 'mleap'; b.t = 0; b.hitP = false; b.vz = GRAV * fl / 2; b.z = 1; b.landed = false;
+        b.ltx = clamp(p.x, cam.x + 50, cam.x + W - 50); b.lty = p.y; b.vx = (b.ltx - b.x) / fl; b.vy = (b.lty - b.y) / fl; sfx('jump'); say(b, fx.leapLine, 1.2, true); }
+      return true;
+    case 'mleap':
+      if (chance(dt * 30)) parts.push({ k: 'ring', x: b.ltx, y: b.lty, z: 2, face: 1, t: 0, life: 0.25, col: '255,60,60' });
+      if (b.landed || (b.z <= 0 && b.t > 0.3)) {
+        b.landed = false; b.z = 0; b.vx = b.vy = 0; addShake(9); dust(b.x, b.y, 14, 90); sfx('heavy');
+        if (S.gaps) { const g = magInGap(b.x, -2); if (g) b.x = b.x - g[0] < g[1] - b.x ? g[0] - 14 : g[1] + 14; }
+        if (pHittable(40) && Math.abs(p.x - b.x) < 70 && Math.abs(p.y - b.y) < 34) { hitP(b, 14, Math.sign(p.x - b.x) || 1, true, 420); popWord(p.x, p.y, 160, fx.leap, false); b.state = 'rest'; b.t = 0; b.cool = 0.8; }
+        else bDaze(b, 1.8, 'STUCK!', pick(['...Ow.', 'Give me a minute.', 'My back.']));
+      }
+      return true;
+  }
+  // his new moves, once the second wind is in
+  if (b.magP2 && (b.state === 'idle' || b.state === 'walk') && b.cool <= 0 && playerTargetable()) {
+    if (fx.leap && b.magLeapCd <= 0 && dx > 150 && dx < 520 && chance(dt * 1.6)) { b.state = 'mleapWind'; b.t = 0; b.vx = b.vy = 0; b.magLeapCd = rand(5, 7); popWord(b.x, b.y, 200, fx.leap, true); return true; }
+    if (b.magRainCd <= 0 && chance(dt * 1.2)) { b.state = 'mrainWind'; b.t = 0; b.vx = b.vy = 0; b.magRainCd = rand(5.5, 7.5); say(b, fx.rainLine, 1.4, true); return true; }
+  }
+  return false;
+}
+// the guard: six hits in two and a half seconds on a Magaluf boss who isn't dazed, down or mid-move, and he covers up
+const MAG_BOSS_KINDS = new Set(['mrep', 'mhead', 'mmc', 'mseb', 'msecboss']);
+{ const base = applyHit;
+  applyHit = function (a, t, k, dir) {
+    if (t && t.boss && MAG_BOSS_KINDS.has(t.kind) && magOn()) {
+      if (t.state === 'mguard' || t.state === 'mwind2') {   // bounces off
+        if (!t.blockT || time - t.blockT > 0.15) { t.blockT = time; sfx('clink'); popWord(t.x, t.y, 150, 'BLOCKED!', false); spark(t.x + (a ? Math.sign(a.x - t.x) : 0) * 20, t.y, 90, false); }
+        if (a && a.kind === 'player') { a.vx = Math.sign(a.x - t.x || 1) * 160; }
+        return;
+      }
+      if (a && a.kind === 'player' && !(t.dazedT > 0) && !['down', 'getup', 'beaten', 'thrown', 'held'].includes(t.state) && !/Wind$|^mleap|^mrain/.test(t.state)) {
+        const now = time; t.magHits = (t.magHits || []).filter(h => now - h < 2.5); t.magHits.push(now);
+        if (t.magHits.length >= 6 && !k.sp && a.z <= 4) {
+          base(a, t, k, dir); if (t.hp <= 0 || t.state === 'beaten') return;
+          t.magHits = []; t.state = 'mguard'; t.t = 0; t.magGuardT = 0.9; t.vx = t.vy = 0; t.atk = null; t.hitP = false;
+          popWord(t.x, t.y, 190, 'GUARD!', true); say(t, pick(['Nope.', 'Not today.', 'Is that it?']), 1.2, true);
+          return;
+        }
+      }
+    }
+    return base(a, t, k, dir);
+  };
+}
 BOSS_CARD.mrep = ['THE REP', "Pool Olympics, lads! Everyone in!", ['mrep']];
 BOSS_CARD.mhead = ['THE HEADMASTER', 'No running in the corridors!', ['mhead']];
 BOSS_CARD.mcrawl = ['THE CRAWL LEADER', 'Follow the flag!', ['mcrawl']];
@@ -74,6 +176,14 @@ if (FOE_FRAMES.msec) FOE_FRAMES.msecboss = FOE_FRAMES.msec;
   if (F.mcrawl) { F.mcrawl.wind = { rallyWind: 'rally' }; F.mcrawl.hits = { rallying: 'rally' }; }
   if (F.mmc) { F.mmc.wind = { spitWind: 'spit', hypeWind: 'hype' }; F.mmc.hits = { spit: 'spit', hype: 'hype' }; }
   if (F.mseb) { F.mseb.wind = { rantWind: 'rant', leapWind: 'tvpose' }; F.mseb.hits = { rant: 'rant', leap: 'tvpose' }; }
+  // Version 88: the boss layer's moves on rows each boss already has: second wind and the rain on his own big move
+  // (the Rep's shout, the Headmaster's detention, MC Ego's hype, Seb's TV pose), the guard, shove and leap on his attack
+  const own = { mrep: 'shout', mhead: 'detention', mmc: 'hype', mseb: 'tvpose', msecboss: 'attack' };   // rows shaped like a move (pre, hit, post)
+  for (const k in own) {
+    const f = F[k]; if (!f) continue; const o = f[own[k]] && f[own[k]].pre ? own[k] : 'attack';
+    f.wind = Object.assign({}, f.wind || {}, { mwind2: o, mguard: 'attack', mrainWind: o, mleapWind: 'attack' });
+    f.hits = Object.assign({}, f.hits || {}, { mcounter: 'attack', mrain: o, mleap: 'attack' });
+  }
 }
 if (!FOE_HIT.punch) FOE_HIT.punch = 'attack';   // the strangers who fight for Kelly use the allies' punch
 
@@ -387,8 +497,11 @@ function magOutfitTick() {
       const f = S.clothes >= 4 ? 'timu' : S.clothes >= 2 ? 'timb' : 'tims';
       if (SPRITE_META[f] && LAD_FRAMES[f]) u = f;
     }
-    if (e.spForm && (e.spForm === 'timpants' || (e.spForm !== u && !MAG_TIM_FORMS.includes(e.spForm)))) continue;
-    e.spForm = want && u ? u : null; e.spOutfit = !!e.spForm;   // spOutfit: still the lad underneath (draws his weapon)
+    // another form (a special, Tim in his pants) is left alone; a uniform put on here is ours to change, even one left over
+    // from the lad he was a stage ago (the roof gives you your own lad back: he mustn't keep Seb's uniform on)
+    const ours = e.spForm && e.spForm === e.magOutfitForm;
+    if (e.spForm && !ours && (e.spForm === 'timpants' || (e.spForm !== u && !MAG_TIM_FORMS.includes(e.spForm)))) continue;
+    e.spForm = want && u ? u : null; e.spOutfit = !!e.spForm; e.magOutfitForm = e.spForm;   // spOutfit: still the lad underneath (draws his weapon)
   }
 }
 function updateMag(dt) {
@@ -476,6 +589,7 @@ function magBg() {
       ctx.restore();
     }
     if (S.gaps) magGapsDraw();
+    if (S.taxi) magTaxiCab();   // the cab pulls into the taxi bay on the road, behind the lads on the pavement
   };
 }
 function magDrawFore() {
@@ -484,7 +598,7 @@ function magDrawFore() {
   if (S.clothes != null && !(S.taxi && S.taxi.phase === 'offer')) magClothesDraw();
   if (S.rage != null && ST.magRage) magRageDraw();
   if (S.beatOn) magBeatDraw();
-  if (S.taxi) { magTaxiCab(); magTaxiTalk(); }   // the cab is in the road, in front of everyone
+  if (S.taxi) magTaxiTalk();
   for (const a of allies) if (a.stranger && a.life > 0) magDrinkDraw(a);
   if (S.ann) {
     const a = S.ann, k = Math.min(1, a.t / 0.15, (a.life - a.t) / 0.25), w = Math.max(320, a.text.length * 12 + 60), x = W / 2 - w / 2, y = 152;
@@ -519,7 +633,7 @@ function magCanonSwap(p, id) {
   if (!p.homeDef) p.homeDef = p.def;
   const k = p.hp / (p.maxHp || 1);
   p.def = c; p.look = lookFor(c, 2012); p.maxHp = c.hp; p.hp = Math.max(1, Math.round(c.hp * k));
-  p.half = c.id === 'thet' ? 15 : c.look.build > 1.2 ? 26 : 20; p.spForm = null; p.weapon = null;
+  p.half = c.id === 'thet' ? 15 : c.look.build > 1.2 ? 26 : 20; p.spForm = null; p.weapon = null; p.spOutfit = false; p.magOutfitForm = null;
 }
 function magCanonOn(pair) {
   magCanonSwap(player, pair[0]);
@@ -529,7 +643,7 @@ function magCanonOff() {
   for (const p of (NET.on ? PL : [player])) {
     if (!p) continue;
     if (p.homeDef) { const c = p.homeDef, k = p.hp / (p.maxHp || 1); p.def = c; p.look = lookFor(c, ST ? ST.era : 2012); p.maxHp = c.hp; p.hp = Math.max(1, Math.round(c.hp * k)); p.half = c.id === 'thet' ? 15 : c.look.build > 1.2 ? 26 : 20; p.homeDef = null; }
-    if (p.spForm === 'timpants') p.spForm = null;
+    if (p.spForm === 'timpants' || (p.spForm && p.spForm === p.magOutfitForm)) { p.spForm = null; p.spOutfit = false; p.magOutfitForm = null; }
   }
 }
 function magLad(id) { return players().find(q => q.def.id === id) || allies.find(a => a.def && a.def.id === id && a.friend); }
@@ -705,6 +819,7 @@ function magKellySpot() {
 }
 // the taxi rank: the drivers take one look and drive off; the third one, offered double, says yes
 const MAG_FARE = 1500;
+const MAG_CAB_Y = () => FT + 8;   // the wheels on the taxi bay's kerb line, just behind the pavement the lads walk on
 function magTaxiStart() {
   S.taxi = { n: 0, phase: 'wait', t: 1.2, x: -300, stopX: cam.x + W * 0.3, said: 0 };
   orpAnnounce('THE TAXI RANK · 2:20AM'); say(player, pick(['TAXI!', 'Taxi! Please! TAXI!']), 2, true);
@@ -739,19 +854,19 @@ function magTaxiTick(dt) {
       }
       break;
     case 'paid':
-      T.t += dt; if (T.t > 1.4) { p.x += (T.x - p.x) * Math.min(1, dt * 4); if (T.t > 2.2) { p.spHide = true; T.phase = 'away'; sfx('swing'); } }
+      T.t += dt; if (T.t > 1.4) { p.x += (T.x - p.x) * Math.min(1, dt * 4); p.y += (FT + 4 - p.y) * Math.min(1, dt * 4); if (T.t > 2.2) { p.spHide = true; T.phase = 'away'; sfx('swing'); } }
       break;
     case 'away': T.x += 520 * dt; if (T.x > cam.x + W + 240 && !S.done) { S.done = true; S.endT = 0.8; p.spHide = false; } break;
   }
 }
 function magTaxiCab() {
   const T = S.taxi, img = bgImg('elba/taxi'); if (!img) return;
-  const x = Math.round(T.x - cam.x), y = FB + 10, k = 3;   // the cab at the size of the lads (a car a bit lower than a man)
-  ctx.save(); ctx.imageSmoothingEnabled = false; ctx.translate(x, y); ctx.scale(-1, 1);
+  const x = Math.round(T.x - cam.x), y = MAG_CAB_Y(), k = 3;   // the cab at the size of the lads, nose to the right (the way it drives)
+  ctx.save(); ctx.imageSmoothingEnabled = false; ctx.translate(x, y);
   ctx.drawImage(img, -img.width * k / 2, -img.height * k, img.width * k, img.height * k); ctx.restore();
 }
 function magTaxiTalk() {
-  const T = S.taxi, x = Math.round(T.x - cam.x), y = FB + 10;
+  const T = S.taxi, x = Math.round(T.x - cam.x), y = MAG_CAB_Y();
   if (T.line && (T.phase === 'stop' || T.phase === 'refuse' || T.phase === 'offer' || T.phase === 'paid')) {
     ctx.save(); ctx.font = '700 15px ' + BODY; const w = ctx.measureText(T.line).width + 24;
     ctx.fillStyle = '#fff8e6'; ctx.fillRect(x - w / 2, y - 150, w, 30); ctx.strokeStyle = '#1a1a22'; ctx.lineWidth = 3; ctx.strokeRect(x - w / 2, y - 150, w, 30);
@@ -805,40 +920,102 @@ function magRoofArrive(next) {
     : 'Seb is on the roof with a butter knife, and the whole hotel is up. Get up there and calm him down.',
     'Jump the gaps between the roofs (JUMP): miss one and you go in the pool.'], next), 1.2);
 }
+// Version 88: everyone who reaches a gap gets across it properly. Foes and lads walking into it stop at the edge for a beat
+// and hop over in an arc (no more teleporting, no more standing at the edge for ages); one knocked into it goes in the pool;
+// Seb (the boss) hops it too, and a leap of his that would land in it lands on the far side instead. Players still have to
+// jump it themselves or go in.
+const MAG_HOP = 0.5;   // seconds in the air over a gap
+const magInGap = (x, m) => { for (const g of S.gaps) if (x > g[0] + m && x < g[1] - m) return g; return null; };
+function magHopStart(e, g, dir, line) {
+  const to = dir > 0 ? g[1] + 14 : g[0] - 14, from = dir > 0 ? g[0] - 2 : g[1] + 2;
+  e.gapHop = { from, to, t: 0 }; e.x = from; e.vx = e.vy = 0; e.face = dir; e.edgeT = 0;
+  sfx('swing'); if (line && chance(0.6)) say(e, pick(['HUP!', 'Here I come!', 'Mind the gap!', 'Easy!']), 1, true);
+}
+function magHopStep(e, dt) {   // true while the hop is still going
+  const h = e.gapHop; h.t += dt; const k = Math.min(1, h.t / MAG_HOP);
+  e.x = h.from + (h.to - h.from) * k; e.z = Math.sin(Math.PI * k) * 64; e.vx = e.vy = 0; e.vz = 0;
+  if (k >= 1) { e.gapHop = null; e.z = 0; return false; }
+  return true;
+}
+{ const baseFoe = updateFoe, baseAllies = updateAllies;
+  updateFoe = function (f, dt) {
+    if (f.gapHop) { if (f.inv > 0) f.inv -= dt; f.t += dt; if (magHopStep(f, dt)) return; }
+    baseFoe(f, dt);
+  };
+  updateAllies = function (dt) {
+    baseAllies(dt);
+    for (const a of allies) if (a.gapHop) magHopStep(a, dt);
+  };
+}
 function magGapsTick(dt) {
   for (const p of players()) {
     if (p.z > 2 || p.state === 'dead' || p.state === 'jump' || p.spHide) continue;
-    for (const [x0, x1] of S.gaps) {
-      if (p.x > x0 + 10 && p.x < x1 - 10) {
-        const back = p.vx >= 0 ? x0 - 40 : x1 + 40;
-        droplets(p.x, FB + 10, 26); sfx('splash'); popWord(p.x, p.y, 200, 'SPLASH!', true); addShake(6);
-        p.hp = Math.max(1, p.hp - Math.round(p.maxHp * 0.12)); p.x = back; p.vx = p.vy = 0; p.inv = 1.4; setIdle(p);
-        say(p, pick(['...Into the POOL?', 'Missed.', 'Bit cold.']), 1.8, true); break;
-      }
-    }
+    const g = magInGap(p.x, 10); if (!g) continue;
+    const back = p.vx >= 0 ? g[0] - 40 : g[1] + 40;
+    droplets(p.x, FB + 10, 26); sfx('splash'); popWord(p.x, p.y, 200, 'SPLASH!', true); addShake(6);
+    p.hp = Math.max(1, p.hp - Math.round(p.maxHp * 0.12)); p.x = back; p.vx = p.vy = 0; p.z = 0; p.vz = 0; p.inv = 1.4; setIdle(p);
+    say(p, pick(['...Into the POOL?', 'Missed.', 'Bit cold.']), 1.8, true);
   }
+  const target = e => { const ps = players().filter(q => q.state !== 'dead'); let best = player, bd = 1e9;
+    for (const q of ps) { const d = Math.abs(q.x - e.x); if (d < bd) { bd = d; best = q; } } return best; };
   for (const f of foes) {
-    if (f.boss || f.remove || f.state === 'dead' || f.state === 'beaten' || f.z > 2) continue;
-    for (const [x0, x1] of S.gaps) {
-      if (f.x > x0 + 8 && f.x < x1 - 8) {
-        if (f.state === 'down' || f.state === 'thrown' || f.state === 'hurt') { splashOut(f); }
-        else {   // they stop at the edge, think about it, then hop across
-          const near = f.x < (x0 + x1) / 2; f.x = near ? x0 + 4 : x1 - 4;
-          f.edgeT = (f.edgeT || 0) + dt;
-          if (f.edgeT > 1.2 && Math.sign(player.x - f.x) === (near ? 1 : -1)) { f.edgeT = 0; f.x = near ? x1 + 6 : x0 - 6; f.z = 30; f.vz = 380; say(f, pick(['HUP!', 'Here I come!', 'Mind the gap!']), 1, true); }
-        }
-      }
+    if (f.remove || f.gapHop || f.state === 'dead' || f.state === 'beaten' || f.z > 2 || f.npc) continue;
+    const g = magInGap(f.x, 6); if (!g) continue;
+    const mid = (g[0] + g[1]) / 2, near = f.x < mid ? -1 : 1, t = target(f), dir = Math.sign(t.x - mid) || -near;
+    if (f.boss) {   // Seb: knocked back to his own side, otherwise straight over towards you
+      if (f.state === 'hurt' || f.state === 'down' || f.state === 'thrown' || f.state === 'rest' || f.state === 'rant' || f.state === 'rantWind') f.x = near < 0 ? g[0] - 4 : g[1] + 4;
+      else magHopStart(f, g, dir, false);
+      continue;
     }
+    if (f.state === 'down' || f.state === 'thrown' || f.state === 'hurt') { splashOut(f); continue; }
+    if (dir === near) { f.x = near < 0 ? g[0] - 2 : g[1] + 2; continue; }   // their man is on this side: stay put
+    f.x = near < 0 ? g[0] + 4 : g[1] - 4; f.edgeT = (f.edgeT || 0) + dt;   // a beat at the edge, then over
+    if (f.edgeT > 0.35) magHopStart(f, g, dir, true);
+  }
+  for (const a of allies) {   // the mates follow you across
+    if (a.gapHop || a.z > 2 || a.life <= 0 || a.stranger) continue;
+    const g = magInGap(a.x, 6); if (!g) continue;
+    const mid = (g[0] + g[1]) / 2, dir = Math.sign(player.x - mid) || 1;
+    if (dir === (a.x < mid ? -1 : 1)) a.x = a.x < mid ? g[0] - 2 : g[1] + 2; else magHopStart(a, g, dir, false);
   }
 }
+// the gap between the blocks, drawn as a drop running from the back of the roof to the front: the parapet broken at the
+// back (the night beyond it), the far block's inner wall lit on the side away from you (it shifts as the camera moves,
+// so the drop has depth), darkness below, the pool far down glinting at the front, and a concrete lip on both edges
 function magGapsDraw() {
   for (const [x0, x1] of S.gaps) {
-    const a = x0 - cam.x, b = x1 - cam.x; if (b < -40 || a > W + 40) continue;
+    const a = x0 - cam.x, b = x1 - cam.x; if (b < -60 || a > W + 60) continue;
+    const back = FT - 46, top = FT - 10, mid = (a + b) / 2;
     ctx.save();
-    ctx.fillStyle = '#06070f'; ctx.beginPath(); ctx.moveTo(a + 10, FT - 10); ctx.lineTo(b - 10, FT - 10); ctx.lineTo(b, H); ctx.lineTo(a, H); ctx.closePath(); ctx.fill();
-    const g = ctx.createLinearGradient(0, H - 90, 0, H); g.addColorStop(0, 'rgba(40,200,230,0)'); g.addColorStop(1, 'rgba(60,230,255,0.55)');
-    ctx.fillStyle = g; ctx.fillRect(a + 4, H - 90, b - a - 8, 90);
-    ctx.fillStyle = '#d8dbe4'; ctx.fillRect(a - 2, FT - 10, 6, H - FT + 10); ctx.fillRect(b - 4, FT - 10, 6, H - FT + 10);
+    // the gap in the parapet: the night beyond
+    let g = ctx.createLinearGradient(0, back, 0, top); g.addColorStop(0, '#141a36'); g.addColorStop(1, '#0c1026');
+    ctx.fillStyle = g; ctx.fillRect(Math.round(a + 10), back, Math.round(b - a - 20), top - back + 1);
+    for (let i = 0; i < 5; i++) { const lx = a + 14 + ((i * 29 + (x0 >> 3)) % Math.max(1, b - a - 28)); ctx.fillStyle = ['#ffd36b', '#ff6fb1', '#7fe3ff'][i % 3]; ctx.globalAlpha = 0.5 + 0.4 * Math.sin(time * 2 + i * 1.7); ctx.fillRect(Math.round(lx), Math.round(back + 14 + (i % 3) * 7), 2, 2); }
+    ctx.globalAlpha = 1;
+    // the drop itself
+    g = ctx.createLinearGradient(0, top, 0, H); g.addColorStop(0, '#0b0e1d'); g.addColorStop(0.7, '#05060d'); g.addColorStop(1, '#081420');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(a + 10, top); ctx.lineTo(b - 10, top); ctx.lineTo(b, H); ctx.lineTo(a, H); ctx.closePath(); ctx.fill();
+    // the inner wall you can see: the one on the far side of the gap from the middle of the screen
+    const off = mid - W / 2, side = off > 0 ? 1 : -1, fw = clamp(Math.abs(off) * 0.05, 3, 20);
+    const ex0 = side > 0 ? b - 10 : a + 10, ex1 = side > 0 ? b : a;   // that wall's edge, at the back and at the front
+    g = ctx.createLinearGradient(0, top, 0, H); g.addColorStop(0, 'rgba(150,165,215,0.55)'); g.addColorStop(1, 'rgba(70,80,120,0.35)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(ex0, top); ctx.lineTo(ex0 - side * fw * 0.6, top); ctx.lineTo(ex1 - side * fw, H); ctx.lineTo(ex1, H); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(20,24,44,0.6)'; ctx.lineWidth = 1;   // floor lines on that wall
+    for (let y = top + 14; y < H; y += 26) { const k = (y - top) / (H - top), x = ex0 + (ex1 - ex0) * k; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - side * fw * (0.6 + 0.4 * k), y + 3); ctx.stroke(); }
+    // the pool, far below, at the front
+    ctx.globalCompositeOperation = 'lighter';
+    g = ctx.createLinearGradient(0, H - 70, 0, H); g.addColorStop(0, 'rgba(30,140,180,0)'); g.addColorStop(1, 'rgba(50,190,230,0.45)');
+    ctx.fillStyle = g; ctx.fillRect(Math.round(a + 4), H - 70, Math.round(b - a - 8), 70);
+    ctx.fillStyle = 'rgba(200,255,255,0.45)';
+    for (let i = 0; i < 5; i++) { const u = ((i * 41 + time * 18 * (i % 2 ? 1 : -1)) % 60 + 60) % 60 / 60; ctx.fillRect(Math.round(a + 8 + (b - a - 24) * u), H - 22 + (i % 3) * 7, 7, 1); }
+    ctx.globalCompositeOperation = 'source-over';
+    // the roof edges: a concrete lip either side, lit along the top, a dark shadow line under it
+    for (const [e0, e1, s2] of [[a, a + 10, -1], [b, b - 10, 1]]) {
+      ctx.fillStyle = '#cfd3de'; ctx.beginPath(); ctx.moveTo(e1 - s2 * 4, top); ctx.lineTo(e1 + s2 * 2, top); ctx.lineTo(e0 + s2 * 2, H); ctx.lineTo(e0 - s2 * 5, H); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.beginPath(); ctx.moveTo(e1 + s2 * 2, top); ctx.lineTo(e1 + s2 * 4, top); ctx.lineTo(e0 + s2 * 5, H); ctx.lineTo(e0 + s2 * 2, H); ctx.closePath(); ctx.fill();
+    }
+    // the broken parapet's cut ends
+    ctx.fillStyle = '#aab0c0'; ctx.fillRect(Math.round(a + 6), back, 4, top - back); ctx.fillRect(Math.round(b - 10), back, 4, top - back);
     ctx.restore();
   }
 }
@@ -862,7 +1039,7 @@ function magSebBoss(b, dt, rage) {
     case 'leapWind': b.vx = b.vy = 0; faceP(); if (b.t > 0.5) { b.state = 'leap'; b.t = 0; b.vz = 620; b.z = 1; b.vx = b.face * Math.min(560, dx * 1.4 + 120); sfx('swing'); say(b, pick(['WAAAAH!', 'HUP!']), 1.2, true); } return true;
     case 'leap':
       b.vz -= 1500 * dt; b.z = Math.max(0, b.z + b.vz * dt); b.x = clamp(b.x + b.vx * dt, cam.x + 40, cam.x + W - 40);
-      if (b.z <= 0 && b.t > 0.2) { b.z = 0; b.vx = 0; addShake(5); b.state = 'rest'; b.t = 0; b.cool = 0.8;
+      if (b.z <= 0 && b.t > 0.2) { b.z = 0; if (S.gaps) { const g = magInGap(b.x, -2); if (g) b.x = b.vx > 0 ? g[1] + 14 : g[0] - 14; } b.vx = 0; addShake(5); b.state = 'rest'; b.t = 0; b.cool = 0.8;
         if (Math.abs(p.x - b.x) < 90 && Math.abs(p.y - b.y) < 40 && canBeHit(p) && p.z < 20) { applyHit(b, p, { dmg: 12, kd: true, kb: 300 }, Math.sign(p.x - b.x) || 1); } }
       return true;
   }

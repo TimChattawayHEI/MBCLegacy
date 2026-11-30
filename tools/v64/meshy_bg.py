@@ -36,7 +36,7 @@ def patch(strip, stage, c):
     over the stitched picture with the edges faded in"""
     out = np.asarray(strip).astype(np.float32).copy()
     for fix in c.get('fixes', []):
-        if fix[0] == 'diag': continue   # done last, after the patches
+        if fix[0] in ('diag', 'ptile'): continue   # done last, after the patches
         # ["tile", sx0, sx1, dx0, dx1, y0, y1]: cover dx0..dx1 (rows y0..y1) with columns sx0..sx1 repeated, edges faded in
         _, sx0, sx1, dx0, dx1, y0, y1 = fix
         src = out[y0:y1, sx0:sx1].copy(); w = dx1 - dx0; reps = np.concatenate([src] * (w // (sx1 - sx0) + 1), axis=1)[:, :w]
@@ -64,10 +64,59 @@ def patch(strip, stage, c):
     for x, name, *mode in c.get('patches', []):
         im = np.asarray(Image.open(os.path.join(HERE, 'img', stage, name + '.webp')).convert('RGB').resize((PW, PH))).astype(np.float32)
         x0 = x - PW // 2; a = np.clip(1 - np.abs(np.arange(PW) - PW / 2) / (PW * 0.36), 0, 1); a = np.clip(a * 3, 0, 1)[None, :, None]
+        if mode and mode[0] == 'band':   # Version 88 (tools/v88/meshy_band.py): just the repainted band, faded in over 40 columns
+            hb = mode[1] if len(mode) > 1 else 280   # half the grey band Meshy painted (tools/v88/meshy_band.py BAND)
+            a = np.clip((hb + 20 - np.abs(np.arange(PW) - PW / 2)) / 40, 0, 1)[None, :, None]   # (replaced below by the quilted cut)
+            # Meshy's repaint comes back a shade lighter or darker than the picture around it: row by row (smoothed), the
+            # difference is measured just outside the band on each side and the repaint is shifted to match, sliding from
+            # the left side's shift to the right side's across it
+            c0 = x - PW // 2; lo_, hi_ = max(0, c0), min(out.shape[1], c0 + PW)
+            if lo_ == c0 and hi_ == c0 + PW:
+                m = PW // 2; L0, L1, R0, R1 = m - hb - 40, m - hb - 4, m + hb + 4, m + hb + 40
+                k9 = np.ones(21) / 21
+                sm = lambda v: np.stack([np.convolve(np.pad(v[:, i], 10, mode='edge'), k9, mode='valid') for i in range(3)], 1)
+                dL = sm(out[:, c0 + L0:c0 + L1].mean(1) - im[:, L0:L1].mean(1)); dR = sm(out[:, c0 + R0:c0 + R1].mean(1) - im[:, R0:R1].mean(1))
+                u = np.clip((np.arange(PW) - (m - hb - 20)) / (2 * hb + 40), 0, 1)[None, :, None]
+                # a bar Meshy sometimes paints along the bottom (or top): rows that don't match the picture just outside the
+                # band keep the old picture instead (they're under the controls)
+                err = (np.abs(out[:, c0 + L0:c0 + L1] - im[:, L0:L1]).mean((1, 2)) + np.abs(out[:, c0 + R0:c0 + R1] - im[:, R0:R1]).mean((1, 2))) / 2
+                keep = np.ones(PH, np.float32); n = 0
+                while n < 110 and err[PH - 1 - n] > 45: n += 1
+                if n: keep[PH - n:] = 0; keep[max(0, PH - n - 8):PH - n] = np.linspace(1, 0, min(8, PH - n))
+                n = 0
+                while n < 60 and err[n] > 45: n += 1
+                if n: keep[:n] = 0; keep[n:n + 8] = np.linspace(0, 1, 8)
+                im = im + dL[:, None, :] * (1 - u) + dR[:, None, :] * u
+                # where the repaint gives way to the old picture: not a straight fade but, on each side, the line down the
+                # picture (one column per row, moving at most a pixel a row) along which the two differ least, so the
+                # join follows edges and flat areas instead of cutting through things (image quilting); 6 pixels of feather
+                diff = np.abs(out[:, c0:c0 + PW] - im).sum(2)
+                def cut(z0, z1):
+                    cost = diff[:, z0:z1].copy(); W_ = z1 - z0; back = np.zeros(cost.shape, np.int8)
+                    for r in range(1, PH):
+                        prev = cost[r - 1]; l = np.r_[np.inf, prev[:-1]]; rr = np.r_[prev[1:], np.inf]
+                        st = np.stack([l, prev, rr]); i = st.argmin(0); back[r] = i - 1; cost[r] += st[i, np.arange(W_)]
+                    path = np.zeros(PH, int); path[-1] = int(cost[-1].argmin())
+                    for r in range(PH - 1, 0, -1): path[r - 1] = path[r] + back[r, path[r]]
+                    return path + z0
+                lp, rp = cut(m - 660, m - hb + 60), cut(m + hb - 60, m + 660)
+                cols = np.arange(PW)[None, :]
+                a2 = np.clip(np.minimum(cols - lp[:, None] + 3, rp[:, None] - cols + 3) / 6, 0, 1)
+                a = (a2 * keep[:, None])[:, :, None]
         if mode and mode[0] == 'left':   # Version 69: a repaint of the stage's start: all of it, fading out over its last 90 columns
             a = np.clip((PW - np.arange(PW)) / 90, 0, 1)[None, :, None]
         lo, hi = max(0, x0), min(out.shape[1], x0 + PW)
         out[:, lo:hi] = out[:, lo:hi] * (1 - a[:, lo - x0:hi - x0]) + im[:, lo - x0:hi - x0] * a[:, lo - x0:hi - x0]
+    for fix in c.get('fixes', []):
+        if fix[0] != 'ptile': continue
+        # ["ptile", sx0, sx1, dx0, dx1, y0, y1] (Version 88): "tile", but over the finished picture (after the repaints), so
+        # a strip of floor a repaint brought in (a kerb and road, say) can be carried on along the rest of the stage
+        _, sx0, sx1, dx0, dx1, y0, y1 = fix
+        src = out[y0:y1, sx0:sx1].copy(); w = dx1 - dx0; reps = np.concatenate([src] * (w // (sx1 - sx0) + 1), axis=1)[:, :w]
+        a = np.clip(np.minimum(np.arange(w) + 1, w - np.arange(w)) / 12, 0, 1)[None, :, None]
+        if dx0 == 0: a = np.clip((w - np.arange(w)) / 12, 0, 1)[None, :, None]
+        ya = np.clip((np.arange(y1 - y0) + 1) / 6, 0, 1)[:, None, None]
+        out[y0:y1, dx0:dx1] = out[y0:y1, dx0:dx1] * (1 - a * ya) + reps * a * ya
     for fix in c.get('fixes', []):
         if fix[0] != 'diag': continue
         # ["diag", xc, xbot, y0] (Version 69): a floor that changes in a straight line down the picture at column xc, from
