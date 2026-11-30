@@ -132,3 +132,9 @@ All rows are v3 animations from the uniform frame, prompts ending "Chest and fac
 
 ## Version 88: boss cards (tools/v86/bosscards.py, Meshy)
 mrep, mcrawl, mhead, mmc, msecboss in `tools/v65/img/bosscard/`, cut to `web/bg/bosscard/`. mseb still to make (Meshy sign-in expired).
+
+## Version 88: uniforms for Byron, Sam, Pearcy, Thet and Ash (lad sheets byronu, samu, pearcyu, thetu, ashu)
+Uniform frames: edit_image of frame 0 of each lad's q_idle (frame URL https://api.pixellab.ai/mcp/images/<job>/download):
+Byron v4 a636f174 -> fdcd9b46, Sam v3 45e443d5 -> 4ca94f1e, Pearcy 4850e63d ("16-bit Mega Drive beat 'em") -> 7ad96b94, Thet v1 8b1e32af -> 32c4f1f7 (60x60), Ash 46901346 -> f316ba2f.
+Rows on each character are named u_<anim> (idle, walk, cross, kick, jumpkick, hurt_head, hurt_body, knockdown, run, jump, dazed, held, dash, knee, throw, pickup, victory, bat; Byron and Sam also u_jab, which turned their backs, so all five use the cross as the jab, and the cross as the swing).
+Special and mini are each lad's usual ones. Hit flashes the model painted into some hurt and knockdown frames are skipped in LADS.

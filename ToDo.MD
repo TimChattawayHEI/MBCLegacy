@@ -474,7 +474,8 @@ Byron's stag do, June 2012: a new chapter between Nightlife 2006 and Carp Diem. 
 - [ ] Tim: check the new Meshy panels (some repeat a shop or the hotel hut; the bar's window appears twice)
 - [x] The Shot Girl's new walk barely moved her legs: re-rolled (V88)
 - [x] The OUTFIT toggle: school uniform sheets for Tim, Seb, Kelly and Marc (V88, see below)
-- [ ] Uniform sheets for the other five lads (Byron, Pearcy, Sam, Thet, Ash); Tim's blazer-off and shirt-off frames (he goes straight from his normal look to his pants for now)
+- [x] Uniform sheets for the other five lads: Byron, Pearcy, Sam, Thet, Ash (V88), so all nine lads have one
+- [ ] Tim's blazer-off and shirt-off frames (he goes straight from his normal look to his pants for now)
 - [x] Trophies: AS SEEN ON TV, DOUBLE FARE, WHERE'S THE STAG?, LOST PROPERTY, BARE MINIMUM, MC MISTRE (V88)
 - [ ] The taxi rank and the MC clash as pub cabinets
 - [x] Boss card art for the Rep, the Crawl Leader, the Headmaster, MC Ego and the Head of Security (V88)
@@ -486,10 +487,10 @@ Byron's stag do, June 2012: a new chapter between Nightlife 2006 and Carp Diem. 
 - [x] Dynamic lighting for every Magaluf stage (`tools/v86/maglight.js`, `tools/v86/lights.py`): the neon signs and lamps are found in the paintings and glow on their own layers (steady, buzzing, chasing), the night stages are dimmed so the neon carries them, the signs spill colour on the pavement, the club has beams and a mirror ball, the TV crew has a camera light, the taxis have headlights, and the lads and foes pick up the colour of the lights they walk past
 - [x] Six trophies for the chapter; finishing it unlocks the school uniform
 - [x] The 2012 chats on a BlackBerry (BBM, its keyboard and the time of night), opened by today's group chat
-- [x] School uniform sheets: `timu`, `sebu`, `kellyu`, `marcu` (`tools/v85/lad_sheet.py`, rows in `tools/v85/src/<lad>u`). The lads wear them on the night stages of Magaluf, and everywhere once OUTFIT is set to SCHOOL UNIFORM (in settings, after finishing the chapter). A lad in uniform still draws his weapon
+- [x] School uniform sheets for all nine lads: `timu`, `sebu`, `kellyu`, `marcu`, `byronu`, `samu`, `pearcyu`, `thetu`, `ashu` (`tools/v85/lad_sheet.py`, rows in `tools/v85/src/<lad>u`). Byron's stag cameo walks past in his too. The lads wear them on the night stages of Magaluf, and everywhere once OUTFIT is set to SCHOOL UNIFORM (in settings, after finishing the chapter). A lad in uniform still draws his weapon
 - [x] Boss intro cards: the Rep, the Crawl Leader, the Headmaster, MC Ego, the Head of Security
-- [ ] Seb, Kelly and Marc's specials (and their spinning elbows) are still their usual clothes: the special flashes them out of uniform. Re-draw them from the uniform frames
-- [ ] Seb's, Kelly's and Marc's punches turned their backs to the camera; their jabs now reuse the cross (Seb, Marc). Re-roll a proper jab if it looks samey
+- [ ] Every lad but Tim still does his special and spinning elbow in his usual clothes: the special flashes him out of uniform. Re-draw them from the uniform frames
+- [ ] The jabs kept turning the lads' backs to the camera, so most of them reuse the cross as the jab (only Tim and Kelly have their own). Re-roll a proper jab if it looks samey
 - [ ] Tim: the uniforms on a phone, and the neon (too strong, too weak?)
 
 ## Carried over from the build plan

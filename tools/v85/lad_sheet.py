@@ -52,6 +52,11 @@ LADS = {
     'kellyu': {'src': {'grab': 'q_knee', 'swing': 'q_cross', 'special': 'q_special2'}, 'skip': {},   # Version 88: school uniform (her swing is the big cross: every overhead take came out holding something)
                'frames': {'spHold': [2, 3, 4, 5, 6], 'spBlow': [9, 10, 11, 12, 12]}},
     'marcu': {'src': {'grab': 'q_knee', 'swing': 'q_cross'}, 'skip': {'knockdown': [1, 2, 3, 4]}},   # Version 88: school uniform (jab and swing are the cross)
+    'byronu': {'src': {'grab': 'q_knee', 'swing': 'q_cross', 'jab': 'q_cross'}, 'skip': {'hurt': [1, 2, 3], 'hurt2': [1, 2, 3, 4], 'knockdown': [2, 3], 'dash': [7, 8, 9]}, 'frames': {'dash': {'pre': [2, 4], 'hit': 6, 'post': [10, 11, 12]}}},   # Version 88: school uniform (hit flashes left out)
+    'samu': {'src': {'grab': 'q_knee', 'swing': 'q_cross'}, 'skip': {'hurt': [1, 2, 3], 'knockdown': [1, 2, 3]}},   # Version 88: school uniform (jab is the cross)
+    'pearcyu': {'src': {'grab': 'q_knee', 'swing': 'q_cross'}, 'skip': {'hurt': [1, 2, 3, 4]}},   # Version 88: school uniform (jab is the cross)
+    'thetu': {'src': {'grab': 'q_knee', 'swing': 'q_cross'}, 'skip': {'knockdown': [2, 3]}, 'frames': {'knee': {'pre': [1, 2, 3], 'hit': 4, 'post': [5, 6, 7]}}},   # Version 88: school uniform (jab is the cross)
+    'ashu': {'src': {'grab': 'q_knee', 'swing': 'q_cross'}, 'skip': {'knockdown': [2, 3, 4]}},   # Version 88: school uniform (jab is the cross)
     'byron': {'skip': {'swing': [5], 'knockdown': [3], 'dash': [1]},
               'frames': {'knee': {'pre': [2, 3, 4], 'hit': 5, 'post': [6, 7, 8]}}},
 }
@@ -174,7 +179,7 @@ def picks(lad, info, skip, cfg):
         F[row] = {'pre': evenly(pre, 3), 'hit': hit, 'post': evenly(post, 3)}
     # knockdown: falling until he's flat, lying, then getting up
     kd = ok('knockdown'); hs = {i: info['knockdown'][i]['h'] for i in kd}; stand = info['knockdown'][0]['h']
-    flat = [i for i in kd if hs[i] < stand * 0.45]
+    flat = [i for i in kd if hs[i] < stand * 0.45] or [i for i in kd if hs[i] <= min(hs.values()) + 2]   # a short lad lying down can stand taller than 45%
     first_flat, last_flat = flat[0], flat[-1]
     F['fall'] = [i for i in kd if i < first_flat] + [first_flat]
     F['lie'] = flat[len(flat) // 2]

@@ -882,7 +882,7 @@ function magByron() {
   const dir = chance(0.5) ? 1 : -1, x = dir > 0 ? cam.x - 40 : cam.x + W + 40, y = FT + 2;
   const mk = (kind, dx, def) => { const n = makeNpc(kind, x - dir * dx, y + (dx ? 6 : 0), def ? def.look : null); if (def) n.def = def; n.hp = 0; n.face = dir;
     n.script = (m, dt) => { npcWalkTo(m, m.x + dir * 300, m.y, 150, dt); if ((dir > 0 && m.x > cam.x + W + 80) || (dir < 0 && m.x < cam.x - 80)) m.remove = true; }; S.npcs.push(n); return n; };
-  const by = mk('mbyron', 0, CHAR_BY_ID.byron); by.stag = true; mk(pick(['mstag', 'mdisco']), 50); mk(pick(['mstag', 'mbucket']), 96);
+  const by = mk('mbyron', 0, CHAR_BY_ID.byron); by.stag = true; if (magUniformOf('byron')) { by.spForm = 'byronu'; by.spOutfit = true; }   // Version 88: in his uniform like everyone else mk(pick(['mstag', 'mdisco']), 50); mk(pick(['mstag', 'mbucket']), 96);
   S.stagNpc = by; setTimeout0(() => { if (!by.remove) say(by, pick(MAG_STAG_LINES), 2, true); }, 1.2);
 }
 function magStagTick() {
