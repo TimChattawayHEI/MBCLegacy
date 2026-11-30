@@ -443,6 +443,32 @@ Tim asked to spend the spare PixelLab allowance on the lads: more depth, cleaner
 - [x] The swooshes (`SW_FIT`) were placed for the old side-on sprites: check they still sit on the new fists and feet
   - Done (V85): fitted from the art, see above
 
+## New (30 November): Magaluf 2012, Byron's stag
+
+Byron's stag do, June 2012: a new chapter between Nightlife 2006 and Carp Diem. School disco night on the strip, everyone split up, three stories told side by side, then Seb on the roof of the Inn at 4am. Full design in `tools/v86/MAGALUF_2012.md` (also in the claude.ai project as `claude/MAGALUF_2012.md`); every PixelLab and Meshy id in `tools/v86/ART_LOG.md`.
+
+### First slice (V86, 30 November)
+- [x] The chapter in the campaign between the N47 and Carp Diem: its own chapter (MAGALUF 2012, "The stag do", NEW tag) on the 3D select and the route picker; starting it starts at CHECK-IN; the Harvest Moon stop after it
+- [x] 1. CHECK-IN: the Inn (the upside-down house across the road), then the pool. POOL OLYMPICS how-to; anyone knocked down at the pool edge goes in (SPLASH!). Boss THE REP: megaphone blasts roll along his lane (jump them, two at once when he's angry), every second blast leaves him HOARSE (dazed); POOL GAMES whistle twice brings in lilo lads
+- [x] 2. SCHOOL DISCO: four places down the strip (SHOTZ and PARADISE, BUCKETS, ROO BAR, ZODIAC). The TV crew follows the fight: when the red light's on you're ON AIR, points double and the VIEWERS count climbs (plate at the bottom). Byron gets IDed. Mid-boss THE CRAWL LEADER waves his flag and the crowd comes. Boss THE HEADMASTER: DETENTION freezes anyone in front of him (jump it or get out of his line; miss and NOBODY LISTENS, he's dazed), ASSEMBLY twice brings in the school disco kids
+- [x] The 2012 crowd from PixelLab, three-quarters on like V85 (`tools/v85/foe_sheet.py`, strips in `tools/v85/src/m*`): Towel Crew, Lilo Lad (inflatable flamingo), Hen, Bucket Lad, Tout, Shot Girl (lobs shots), Stag Lad (toga), two School Disco kids, the Rep, the Crawl Leader, the Headmaster, the TV cameraman and presenter
+- [x] Backdrops: 11 Meshy paintings from research (no trip photos), one per place (`tools/v86/scenes.py` -> `web/bg/mag/`); the TripAdvisor sign on the club painted out
+- [x] Chats (present day "Ten years since my stag", June 2012, the strip, 1:10am "where r u") and comic pages pmag, pdisco, ptv (Seb, arms out, middle of the strip); the roof, taxi and wallet pages are painted ready for later stages (`tools/v86/comics.py`)
+- [x] How it's built: `tools/v86/mag2012.js`, patched in by `tools/v86_build.py` (re-runnable). Test `tools/v86/test.py` plays the chapter through with a bot (every place, the Rep's megaphone, detention, ON AIR, the ring-outs, no page errors, no missing files). Passes; Orpington and the run back still pass
+- [ ] Tim: play CHECK-IN and SCHOOL DISCO on a phone and say what feels off (too easy, the ring-out edge, the megaphone, ON AIR)
+
+### Next: the split and the roof
+- [ ] 3a. Billy No Mates (Kelly, then Marc): strangers fight with him until their drinks run out, pants Tim runs past the window, meets Marc, MC clash (backdrop `bar` ready)
+- [ ] 3b. Down to Your Pants (Tim): clothes as armour, runs past Kelly's bar, THE TAXI RANK (double the fare off your tab) (backdrop `taxi` ready, comic `ptaxi`)
+- [ ] 3c. Lost Property (Seb, Sam, Pearcy): back up the hill, the wallet's gone, Seb's rage builds, the butter knife
+- [ ] 4. Rooftop Rampage: as Seb, the rampage across walkways and roofs; as anyone else, chase him and calm him down (rage bar, not health); miss a jump and land in the pool; Sam finds the wallet (backdrops `poolnight`, `walkway`, `roof` ready, comics `proof`, `pwallet`)
+- [ ] Canon-locking the split stories to their lads (the player's lad comes back for the roof)
+- [ ] WHERE'S THE STAG?: Byron glimpsed once in each split story; Tim to write where he was all night
+- [ ] PixelLab: the hotel at 4am (Dressing Gown, Night Porter, Security), the rival MC, taxi drivers' cabs; the Rep, Crawl Leader and Headmaster's attacks could swing harder (re-roll)
+- [ ] School uniform for all nine lads (the unlock): Seb (uniform frame, TV pose, idle, walk) and Tim (frame, idle, walk) started; 21 rows each still to do, then the other seven; Tim's undress frames (blazer off, shirt off, pants)
+- [ ] Boss card art for the Rep, the Crawl Leader and the Headmaster (Meshy, like V74); the chapter's own music (PixelLab, house style); a trophy for the chapter
+- [ ] BlackBerry-era phone screen for the 2012 chats (they use the modern one for now)
+
 ## Carried over from the build plan
 
 ### Firebase rules (Tim to paste, from the README)
