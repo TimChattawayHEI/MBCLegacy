@@ -71,14 +71,19 @@ with sync_playwright() as pw:
         for name, js in probes.items():
             if not flags[name] and ev(js): flags[name] = True; time.sleep(0.15); shot(name + '.png'); print('  saw', name)
         if ev("!!(S && ((S.key === 'mag_tim' && S.clothes > 0) || (S.key === 'mag_seb' && !player.rage)) && S.wave && !S.wave.event)"):
-            ev("{ const f = foes.find(o => canBeHit(o)); if (f) { player.inv = 0; applyHit(f, player, { dmg: 40, kd: true, kb: 60 }, 1); } } 0")   # get Tim down to his pants
+            ev("{ const f = foes.find(o => canBeHit(o)); if (f) { player.inv = 0; applyHit(f, player, { dmg: 40, kd: true, kb: 60 }, 1); } if (S.key === 'mag_seb') S.rage = Math.min(1, (S.rage || 0) + 0.1); } 0")   # get Tim down to his pants
         time.sleep(0.25 if r.startswith('fight') else 0.12)
     if not done: print('  stuck:', ev("[mode, S && S.key, S && S.done, S && S.waveIdx, ST && ST.waves && ST.waves.length, S && S.wave && JSON.stringify(S.wave).slice(0,80), Math.round(player.x), foes.map(f => f.kind + ':' + f.state + ':' + Math.round(f.hp))]"))
     check(done, 'the chapter plays through to the end')
-    for st in (['mag_check', 'mag_strip', 'mag_kelly', 'mag_tim', 'mag_seb', 'mag_roof'] if not (END or FROM) else []):
+    KEYS_RUN = ['mag_check', 'mag_strip', 'mag_kelly', 'mag_tim', 'mag_seb', 'mag_roof']
+    KEYS_RUN = KEYS_RUN[KEYS_RUN.index(FROM) if FROM else 0: KEYS_RUN.index(END) if END else 6]
+    for st in KEYS_RUN:
         check(any(x.startswith(st + ':') for x in seen), 'played ' + st)
         check(any(x.startswith(st + ':') and int(x.split(':')[1]) >= 2 for x in seen), st + ' scrolls')
-    for name in (flags if not (END or FROM) else []):
+    KEYS = ['mag_check', 'mag_strip', 'mag_kelly', 'mag_tim', 'mag_seb', 'mag_roof']
+    lo, hi = KEYS.index(FROM) if FROM else 0, KEYS.index(END) if END else len(KEYS)
+    WHERE = {'rep': 0, 'pool': 0, 'head': 1, 'tv': 1, 'mc': 2, 'pants': 3, 'taxi': 3, 'rage': 4, 'seb': 5, 'gap': 5, 'stag': 2}
+    for name in [n for n in flags if lo <= WHERE[n] < hi or (n == 'stag' and lo <= 4 and hi > 2)]:
         check(flags[name], 'saw ' + name)
     check(not errs, 'no page errors ' + str(errs[:3]))
     check(not [m for m in miss if 'mag' in m or '/sprites/m' in m], 'no missing Magaluf files ' + str(miss[:5]))
