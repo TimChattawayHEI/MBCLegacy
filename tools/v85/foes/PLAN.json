@@ -2025,5 +2025,125 @@
   "stance": null,
   "status": "done",
   "notes": "Magaluf 2012 (V86): the TV crew, never fights"
+ },
+ "mporter": {
+  "id": "e2b86c64-8239-4960-adf1-d295a2d42ea8",
+  "kinds": [
+   "mporter"
+  ],
+  "h": 60,
+  "old_rows": [
+   "idle",
+   "walk",
+   "attack",
+   "hurt",
+   "knockdown",
+   "grab"
+  ],
+  "aa": false,
+  "c2": false,
+  "shot": null,
+  "weapon": null,
+  "ai": "melee",
+  "boss": false,
+  "stance": null,
+  "status": "done",
+  "notes": "Magaluf 2012 (V87): torch bonk; grabs your arm"
+ },
+ "msec": {
+  "id": "dd6c773e-9224-4132-9b9a-281ac53461a1",
+  "kinds": [
+   "msec"
+  ],
+  "h": 62,
+  "old_rows": [
+   "idle",
+   "walk",
+   "attack",
+   "hurt",
+   "knockdown"
+  ],
+  "aa": false,
+  "c2": false,
+  "shot": null,
+  "weapon": null,
+  "ai": "melee",
+  "boss": false,
+  "stance": null,
+  "status": "done",
+  "notes": "Magaluf 2012 (V87): two-handed shove (also the Head of Security, bigger)"
+ },
+ "mmc": {
+  "id": "75dbea04-0588-4151-91df-4afa70cffb68",
+  "kinds": [
+   "mmc"
+  ],
+  "h": 60,
+  "old_rows": [
+   "idle",
+   "walk",
+   "attack",
+   "hurt",
+   "knockdown",
+   "spit",
+   "hype"
+  ],
+  "aa": false,
+  "c2": false,
+  "shot": null,
+  "weapon": null,
+  "ai": "melee",
+  "boss": true,
+  "stance": null,
+  "status": "done",
+  "notes": "Magaluf 2012 (V87): boss MC Ego: mic flail; bars roll along the floor; hypes the crowd"
+ },
+ "mseb": {
+  "id": "2086de59-ed32-490e-872e-e23cd2c44403",
+  "kinds": [
+   "mseb"
+  ],
+  "h": 60,
+  "old_rows": [
+   "idle",
+   "walk",
+   "attack",
+   "hurt",
+   "knockdown",
+   "rant",
+   "tvpose"
+  ],
+  "aa": false,
+  "c2": false,
+  "shot": null,
+  "weapon": null,
+  "ai": "melee",
+  "boss": true,
+  "stance": null,
+  "status": "done",
+  "notes": "Magaluf 2012 (V87): boss Seb in uniform on the roof: butter knife; rant; the TV pose leap"
+ },
+ "mgown": {
+  "id": "8dd96fa0-bac9-4be2-81c9-9fb9f89f2e7e",
+  "kinds": [
+   "mgown"
+  ],
+  "h": 58,
+  "old_rows": [
+   "idle",
+   "walk",
+   "attack",
+   "hurt",
+   "knockdown"
+  ],
+  "aa": false,
+  "c2": false,
+  "shot": null,
+  "weapon": null,
+  "ai": "melee",
+  "boss": false,
+  "stance": null,
+  "status": "done",
+  "notes": "Magaluf 2012 (V87): woken at 4am; newspaper swat (v1 dea7fecd came out greyscale)"
  }
 }

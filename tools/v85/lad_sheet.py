@@ -45,6 +45,8 @@ LADS = {
                         'kick': {'pre': [3, 4], 'hit': 6, 'post': [8, 9, 10]}, 'backkick': {'pre': [3, 4], 'hit': 6, 'post': [8, 9, 10]}}},
     'ash': {'skip': {'jab': [2], 'hook': [2], 'hurt': [1], 'hurt2': [1], 'knockdown': [1, 2, 3]},
             'frames': {'knee': {'pre': [1, 2, 3], 'hit': 4, 'post': [6, 7, 8]}, 'fall': [4, 5, 6, 8]}},
+    'timpants': {'src': {'grab': 'q_knee'}, 'skip': {'hurt': [1, 2, 3], 'hurt2': [2], 'idle': [], 'hook': [9, 10]},   # Version 87: Tim in his pants (Magaluf 2012)
+                 'frames': {'knee': {'pre': [1, 2], 'hit': 3, 'post': [5, 7, 8]}}},
     'byron': {'skip': {'swing': [5], 'knockdown': [3], 'dash': [1]},
               'frames': {'knee': {'pre': [2, 3, 4], 'hit': 5, 'post': [6, 7, 8]}}},
 }

@@ -1,4 +1,4 @@
-"""Version 86: Magaluf 2012, first slice (CHECK-IN and SCHOOL DISCO). Patches web/index.html and tools/title3d/title3d.js in
+"""Version 86: Magaluf 2012 (Version 87: all six stages, scrolling). Patches web/index.html and tools/title3d/title3d.js in
 place, from the repo root: python3 tools/v86_build.py. Safe to run again; like V66 onwards it doesn't re-run earlier builds.
 
 Run first (also re-runnable): python3 tools/v85/foe_sheet.py <the m* kinds> ; python3 tools/v85_foes_build.py (the sheets),
@@ -21,7 +21,7 @@ SWAPS = [
      "  try { updateOrp(dt); } catch (e) { glitch('orp2001', e); }   // Version 72\n  try { updateMag(dt); } catch (e) { glitch('mag2012', e); }   // Version 86\n"),
     ('events', "  if (elbaEvent(ev) || nlEvent(ev) || orpEvent(ev)) return;", "  if (elbaEvent(ev) || nlEvent(ev) || orpEvent(ev) || magEvent(ev)) return;   // Version 86: magEvent"),
     ('bosses', "  if (w.boss === 'inspector' || w.boss === 'lenny' || w.boss === 'jeweller' || w.boss === 'mick') {",
-     "  if (w.boss === 'inspector' || w.boss === 'lenny' || w.boss === 'jeweller' || w.boss === 'mick' || w.boss === 'mrep' || w.boss === 'mhead') {   // Version 86: the Rep, the Headmaster"),
+     "  if (w.boss === 'inspector' || w.boss === 'lenny' || w.boss === 'jeweller' || w.boss === 'mick' || w.boss === 'mrep' || w.boss === 'mhead' || w.boss === 'mmc' || w.boss === 'mseb' || w.boss === 'msecboss') {   // Version 86: the Rep, the Headmaster; Version 87: MC Ego, Seb, the Head of Security"),
     ('backdrop', "  if (orpBg()) return;   // Version 73: Orpington 2001's places\n",
      "  if (magBg()) return;   // Version 86: Magaluf 2012's places\n  if (orpBg()) return;   // Version 73: Orpington 2001's places\n"),
     ('fore draw', "  orpDrawFore();   // Version 72\n", "  orpDrawFore();   // Version 72\n  magDrawFore();   // Version 86\n"),
@@ -31,6 +31,14 @@ SWAPS = [
      "nightlife: 'NIGHTLIFE 2006', mag2012: 'MAGALUF 2012', carpdiem: 'CARP DIEM', ramsden: 'RAMSDEN' })[start]"),
     ('route start', "nightlife: 'nl_station', carpdiem: 'arrival', fishery: 'arrival' }[start];",
      "nightlife: 'nl_station', mag2012: 'mag_check', carpdiem: 'arrival', fishery: 'arrival' }[start];"),
+]
+# Version 87: lines as Version 86 wrote them, and what they are now (the split stories' bosses; the stage pictures from the
+# scrolling backdrops)
+UPGRADES = [
+    ("w.boss === 'mrep' || w.boss === 'mhead') {   // Version 86: the Rep, the Headmaster",
+     "w.boss === 'mrep' || w.boss === 'mhead' || w.boss === 'mmc' || w.boss === 'mseb' || w.boss === 'msecboss') {   // Version 86: the Rep, the Headmaster; Version 87: MC Ego, Seb, the Head of Security"),
+    ("pegnine: 'meshy/pegnine_0', ramsden: 'meshy/ramsden_0', mag_check: 'mag/pool', mag_strip: 'mag/top' };",
+     "pegnine: 'meshy/pegnine_0', ramsden: 'meshy/ramsden_0', mag_check: 'meshy/mag_check_2', mag_strip: 'meshy/mag_strip_0', mag_kelly: 'meshy/mag_kelly_0', mag_tim: 'meshy/mag_tim_1', mag_seb: 'meshy/mag_seb_3', mag_roof: 'meshy/mag_roof_0' };"),
 ]
 ROUTE_OPTS = ("['1999', 'orp2001', 'elba', 'nightlife', 'carpdiem', 'ramsden'] : ['1999', 'orp2001', 'elba', 'nightlife', 'carpdiem']",
               "['1999', 'orp2001', 'elba', 'nightlife', 'mag2012', 'carpdiem', 'ramsden'] : ['1999', 'orp2001', 'elba', 'nightlife', 'mag2012', 'carpdiem']")
@@ -44,7 +52,7 @@ T3_SWAPS = [
 ]
 PAGE_ONLY = [
     ('thumbs', "pegnine: 'meshy/pegnine_0', ramsden: 'meshy/ramsden_0' };",
-     "pegnine: 'meshy/pegnine_0', ramsden: 'meshy/ramsden_0', mag_check: 'mag/pool', mag_strip: 'mag/top' };"),
+     "pegnine: 'meshy/pegnine_0', ramsden: 'meshy/ramsden_0', mag_check: 'meshy/mag_check_2', mag_strip: 'meshy/mag_strip_0', mag_kelly: 'meshy/mag_kelly_0', mag_tim: 'meshy/mag_tim_1', mag_seb: 'meshy/mag_seb_3', mag_roof: 'meshy/mag_roof_0' };"),
     ('chapter sub', "nightlife: 'Up town', carpdiem: 'The fishery'", "nightlife: 'Up town', mag2012: 'The stag do', carpdiem: 'The fishery'"),
     ('new tag', "fresh = !lk && c.id === 'orp2001' && !c.keys.some(k => RK[k]);", "fresh = !lk && (c.id === 'orp2001' || c.id === 'mag2012') && !c.keys.some(k => RK[k]);"),
 ]
@@ -52,6 +60,8 @@ PAGE_ONLY = [
 
 def swap(s, label, old, new, where):
     if new in s: return s
+    for o, n in UPGRADES:   # a page built by an earlier version of this script: bring its line up to date
+        if n in new and s.count(o) == 1: return s.replace(o, n)
     if s.count(old) != 1: sys.exit(f'v86_build: could not find the {label} in {where} (found {s.count(old)})')
     return s.replace(old, new)
 
@@ -63,6 +73,17 @@ if ROUTE_OPTS[1] not in s:
     if s.count(ROUTE_OPTS[0]) != 2: sys.exit('v86_build: route picker lists not found')
     s = s.replace(ROUTE_OPTS[0], ROUTE_OPTS[1])
 for label, old, new in T3_SWAPS + PAGE_ONLY: s = swap(s, label, old, new, 'the page')
+
+# Version 87: the lads' sheets again (tools/v85/meta), so Tim in his pants (timpants) is in SPRITE_META and LAD_FRAMES
+import json, re
+META = os.path.join(ROOT, 'tools', 'v85', 'meta'); metas, frames = {}, {}
+for lad in sorted(f[:-5] for f in os.listdir(META) if f.endswith('.json')):
+    d = json.load(open(os.path.join(META, lad + '.json'))); metas[lad] = d['meta']; F = d['frames']; F['deep'] = 1; frames[lad] = F
+lads = ('/* v85 lads */ Object.assign(SPRITE_META, ' + json.dumps(metas, separators=(',', ':')) + ');\n'
+        'for (const [k, v] of Object.entries(' + json.dumps(frames, separators=(',', ':')) + ')) LAD_FRAMES[k] = Object.assign({}, LAD_FRAMES[k] || {}, v);\n'
+        'if (typeof V85_FIX === "function") V85_FIX();\n/* v85 lads end */')
+if '/* v85 lads */' not in s: sys.exit('v86_build: the v85 lads block is missing (run tools/v85_build.py first)')
+s = re.sub(r'/\* v85 lads \*/.*?/\* v85 lads end \*/', lambda m: lads, s, flags=re.S)
 
 start, end = '// V86 js start', '// V86 js end'
 block = start + '\n' + read(os.path.join(ROOT, 'tools', 'v86', 'mag2012.js')).rstrip('\n') + '\n' + end + '\n'

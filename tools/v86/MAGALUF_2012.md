@@ -16,6 +16,9 @@ each stamped with the time. They meet again at 4am outside the Inn to find Seb o
 - School uniform is the chapter's unlock: an OUTFIT toggle on the lad select for all nine lads, in every stage.
 - No photos from the trip: backdrops are painted in Meshy from the research below, then Tim checks them.
 
+- Version 87 (Tim, 30 Nov, after playing V86): every stage scrolls like Orpington's first level, not one screen to the
+  next. Each stage is one long Meshy picture; the floor starts where the painted buildings meet the ground.
+
 ## Story and chats
 - Time travel: the Nightlife 2006 outro overshoots to June 2012 instead of home. The Magaluf outro lands them in the
   present, straight into the fishery weekend.
