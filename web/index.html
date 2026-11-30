@@ -9242,7 +9242,7 @@ ROUTE.forEach((k, i) => { STAGES[k].n = i + 1; });
 
 // ---------------------------------------------------------------- the group chats and the comic pages
 Object.assign(CHATS, {
-  magIntro: [
+  magNow: [
     ['sys', 'Present day.'],
     ['byron', 'Ten years since my stag. TEN YEARS.'],
     ['seb', "Don't."],
@@ -9250,11 +9250,15 @@ Object.assign(CHATS, {
     ['pearcy', 'Arms out. Middle of the strip. Livid.'],
     ['sam', 'It was in his suitcase.'],
     ['seb', 'I SAID DON\'T.'],
+  ],
+  magIntro: [
     ['sys', 'June 2012. Magaluf.'],
     ['tim', 'Landed. The Inn is opposite a house that is UPSIDE DOWN.'],
     ['marc', 'Mate. Mate. The sun. I was born for this.'],
     ['byron', 'Nobody make me wear anything stupid'],
     ['pearcy', 'Byron. Mate. Check the group chat name.'],
+    ['sys', 'Pearcy changed the group name to "Byron\'s Stag (He Is 12)"'],
+    ['byron', 'PEARCY'],
   ],
   magStrip: [
     ['sys', '11pm. School disco night on the strip.'],
@@ -9266,6 +9270,7 @@ Object.assign(CHATS, {
   ],
   magSplit: [
     ['sys', '1:10am.'],
+    ['tim', 'PING!!!'],
     ['tim', 'where r u'],
     ['kelly', 'lost every1'],
     ['seb', 'WHERE IS EVERYONE'],
@@ -9301,6 +9306,7 @@ Object.assign(CHATS, {
     ['sys', '4:00am. The Inn.'],
     ['tim', '@ hotel'],
     ['kelly', '@ hotel'],
+    ['pearcy', 'PING!!!'],
     ['pearcy', 'SEB IS ON THE ROOF'],
     ['byron', 'whats going on lads'],
     ['sam', 'He has a butter knife.'],
@@ -9344,6 +9350,91 @@ COMIC_BEFORE.magWallet = 'pwallet';
 setTimeout(() => Object.assign(ORP_HOW_SHORT, { 'POOL OLYMPICS': 'Knock them down by the pool edge: SPLASH!', 'THE STRIP': 'The red light means ON AIR: points double.',
   'BILLY NO MATES': 'Strangers fight for you until their drinks run out.', 'DOWN TO YOUR PANTS': 'Every hit costs a bit of uniform.',
   'LOST PROPERTY': "Seb's rage fills as he's hit: then he hits back harder.", 'ROOFTOP RAMPAGE': 'Jump the gaps between the roofs.', 'MC CLASH': 'Hit on the beat to win the crowd.' }), 0);   // declared further down the page (Version 79)
+
+// ---------------------------------------------------------------- trophies (Version 88; the list is declared further down the page)
+const MAG_ACH = [
+  { id: 'cmag', name: 'Lost Property', what: 'Finish Magaluf 2012', tab: 2000 },
+  { id: 'mtv', name: 'As Seen on TV', what: 'Pull in 100,000 viewers on the strip', tab: 2000 },
+  { id: 'mfare', name: 'Double Fare', what: 'Get a cab home from the taxi rank', tab: 1000 },
+  { id: 'mpants', name: 'Bare Minimum', what: 'Get the cab in nothing but your pants', tab: 2000 },
+  { id: 'mstag', name: "Where's the Stag?", what: 'Spot Byron in all three stories of the night', tab: 3000 },
+  { id: 'mmc', name: 'MC Mistre', what: 'Win the crowd off MC Ego', tab: 1000 },
+];
+setTimeout(() => { if (typeof ACH_LIST === 'undefined') return; for (const a of MAG_ACH) if (!ACH_BY_ID[a.id]) { ACH_LIST.push(a); ACH_BY_ID[a.id] = a; } }, 0);
+function magAch(id) { try { if (typeof achGive === 'function') achGive(id); } catch (e) { /* trophies optional */ } }
+
+// ---------------------------------------------------------------- the 2012 chats: BlackBerry Messenger (Version 88)
+// The present day comes first, on today's phones; then 2012, on a BlackBerry: BBM, a group, PING!!!, D and R.
+{ const base = openChat;
+  openChat = function (lines, next, headline, era) {
+    if (lines === CHATS.magIntro && !(next && next.magNow)) { const after = () => { if (next) next(); }; after.magNow = true;
+      return base(CHATS.magNow, () => openChat(lines, after, headline, era), 'NOW'); }
+    base(lines, next, headline, era);
+    if (era == 2012 && chat && chat.group === 'Brokeback Mackerel') chat.group = "Byron's Stag Do";
+  };
+}
+{ const base = drawChat;
+  drawChat = function () { if (chat && chat.era == 2012) { drawBlackBerry(); return; } base(); };
+}
+function magChatClock() {   // the time on the phone: the last time the chat has mentioned so far
+  let t = '23:58';
+  for (let i = 0; i < chat.shown; i++) { const m = chat.lines[i][0] === 'sys' && /(\d{1,2}):(\d\d)\s*(am|pm)?/i.exec(chat.lines[i][1]); if (m) t = String(+m[1] + (m[3] && /pm/i.test(m[3]) && +m[1] < 12 ? 12 : 0)).padStart(2, '0') + ':' + m[2]; else if (chat.lines[i][0] === 'sys' && /11pm/.test(chat.lines[i][1])) t = '23:00'; }
+  return t;
+}
+function drawBlackBerry() {
+  ctx.fillStyle = '#0c0f14'; ctx.fillRect(0, 0, W, H);
+  const bw = 430, bx = W / 2 - bw / 2, by = 8, bh = H - 16;
+  // the phone: black glossy body, a chrome rim, a screen up top and a QWERTY keyboard below
+  rrect(bx, by, bw, bh, 34); fillOut('#15171b', 4);
+  rrect(bx + 6, by + 6, bw - 12, bh - 12, 30); ctx.strokeStyle = '#8a9099'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = '#c9ced6'; ctx.font = '800 11px ' + BODY; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('BlackBerry', W / 2, by + 22);
+  const sx = bx + 28, sy = by + 38, sw = bw - 56, sh = 318;
+  rrect(sx - 4, sy - 4, sw + 8, sh + 8, 6); ctx.fillStyle = '#000'; ctx.fill();
+  ctx.fillStyle = '#eef1f5'; ctx.fillRect(sx, sy, sw, sh);
+  // BBM's header: the group, and a little status bar
+  const hg = ctx.createLinearGradient(0, sy, 0, sy + 40); hg.addColorStop(0, '#2c3e5c'); hg.addColorStop(1, '#16233a');
+  ctx.fillStyle = '#05070a'; ctx.fillRect(sx, sy, sw, 14);
+  ctx.fillStyle = '#e8edf5'; ctx.font = '700 9px ' + BODY; ctx.textAlign = 'left'; ctx.fillText('3G  \u2582\u2584\u2586', sx + 6, sy + 7); ctx.textAlign = 'right'; ctx.fillText(magChatClock(), sx + sw - 6, sy + 7);
+  ctx.fillStyle = hg; ctx.fillRect(sx, sy + 14, sw, 34);
+  rrect(sx + 8, sy + 19, 24, 24, 5); ctx.fillStyle = '#0a0a0a'; ctx.fill(); ctx.fillStyle = '#f2f2f2'; ctx.font = '900 11px ' + BODY; ctx.textAlign = 'center'; ctx.fillText('bbm', sx + 20, sy + 31);
+  ctx.textAlign = 'left'; ctx.fillStyle = '#ffffff'; ctx.font = '800 13px ' + BODY; ctx.fillText(clean(chat.group), sx + 40, sy + 26);
+  ctx.fillStyle = '#9fb4d4'; ctx.font = '600 9px ' + BODY; ctx.fillText('Group  \u00B7  9 members', sx + 40, sy + 39);
+  if (chat.headline) { ctx.fillStyle = '#c9721a'; ctx.font = '800 10px ' + BODY; ctx.textAlign = 'right'; ctx.fillText(chat.headline, sx + sw - 8, sy + 39); }
+  const top = sy + 50, bottom = sy + sh - 4;
+  ctx.save(); ctx.beginPath(); ctx.rect(sx, top, sw, bottom - top); ctx.clip();
+  ctx.font = '600 12px ' + BODY;
+  const blocks = [];
+  for (let i = 0; i < chat.shown; i++) {
+    const [who, raw] = chat.lines[i], text = clean(raw);
+    const ls = wrapLines(text, sw - (who === 'sys' ? 30 : 40));
+    blocks.push({ who, ls, h: who === 'sys' ? ls.length * 14 + 10 : ls.length * 15 + 24, ping: /^PING/.test(text) || /!!!$/.test(text) });
+  }
+  let y = bottom - 4;
+  for (let i = blocks.length - 1; i >= 0 && y > top - 100; i--) {
+    const b = blocks[i]; y -= b.h + 4;
+    if (b.who === 'sys') {
+      ctx.fillStyle = '#6a7585'; ctx.font = 'italic 600 11px ' + BODY; ctx.textAlign = 'center';
+      b.ls.forEach((l, j) => ctx.fillText(l, sx + sw / 2, y + 9 + j * 14)); continue;
+    }
+    const sp = SPEAKERS[b.who] || SPEAKERS.sys;
+    rrect(sx + 6, y, sw - 12, b.h, 4); ctx.fillStyle = b.ping ? '#ffe1d6' : '#ffffff'; ctx.fill(); ctx.strokeStyle = '#cdd4de'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = sp.color; ctx.fillRect(sx + 6, y, 3, b.h);
+    ctx.textAlign = 'left'; ctx.font = '800 11px ' + BODY; ctx.fillStyle = sp.color; ctx.fillText(sp.name, sx + 16, y + 11);
+    ctx.font = '600 12px ' + BODY; ctx.fillStyle = '#1b2230'; b.ls.forEach((l, j) => ctx.fillText(l, sx + 16, y + 27 + j * 15));
+    ctx.textAlign = 'right'; ctx.font = '800 10px ' + BODY; ctx.fillStyle = i < blocks.length - 1 ? '#3d7b2e' : '#8a94a2'; ctx.fillText(i < blocks.length - 1 ? 'R' : 'D', sx + sw - 12, y + 11);
+  }
+  ctx.restore();
+  // the trackpad and the keyboard
+  const ky = sy + sh + 14;
+  rrect(W / 2 - 22, ky, 44, 26, 8); ctx.fillStyle = '#2a2e35'; ctx.fill(); ctx.strokeStyle = '#7d848f'; ctx.lineWidth = 1.5; ctx.stroke();
+  for (const [k, dx] of [['\u260E', -150], ['\u2630', -95], ['\u21B6', 95], ['\u23FB', 150]]) { ctx.fillStyle = '#7d848f'; ctx.font = '700 14px ' + BODY; ctx.textAlign = 'center'; ctx.fillText(k, W / 2 + dx, ky + 13); }
+  const rows = ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'];
+  rows.forEach((r, ri) => { const kw = 30, kx = W / 2 - (r.length * kw) / 2;
+    for (let i = 0; i < r.length; i++) { rrect(kx + i * kw + 2, ky + 36 + ri * 22, kw - 4, 18, 5); ctx.fillStyle = '#23262c'; ctx.fill(); ctx.fillStyle = '#d7dce4'; ctx.font = '700 9px ' + BODY; ctx.textAlign = 'center'; ctx.fillText(r[i], kx + i * kw + kw / 2, ky + 46 + ri * 22); } });
+  const done = chat.shown >= chat.lines.length;
+  ctx.fillStyle = Math.floor(time * 2) % 2 || done ? '#ffd23f' : '#93a3a1'; ctx.font = '800 11px ' + BODY; ctx.textAlign = 'center';
+  ctx.fillText(padOn() ? (done ? 'HIT TO CARRY ON' : 'HIT FOR NEXT  \u00B7  JUMP TO SKIP') : touchUI ? (done ? 'TAP TO CARRY ON' : 'TAP FOR NEXT') : (done ? 'J TO CARRY ON' : 'J FOR NEXT  \u00B7  K TO SKIP'), W / 2, by + bh - 12);
+}
 
 // ================================================================== the chapter, frame by frame
 function magOn() { return !!(S && ST && ST.era === 2012 && MAG_KEYS.includes(S.key)); }
@@ -9569,7 +9660,7 @@ function magOnBeat() { const ph = magBeatPhase(); return ph < 0.14 || ph > 0.9; 
 function magCrowd(b, d) {
   S.crowd = clamp((S.crowd || 0) + d, -1, 1);
   if (S.crowd >= 1 && b && b.boss && canBeHit(b)) {
-    S.crowd = 0; sfx('cheer'); addShake(6); popWord(b.x, b.y, 220, 'BOOED OFF!', true);
+    S.crowd = 0; sfx('cheer'); addShake(6); popWord(b.x, b.y, 220, 'BOOED OFF!', true); magAch('mmc');
     b.hp = Math.max(1, b.hp - b.maxHp * 0.12); bDaze(b, 2.6, 'THE CROWD HATES HIM!');
     say(magLad('kelly') || player, pick(['MC Mistre in da house.', "That's MY crowd now.", 'Pronounced MISTER.']), 2.4, true);
   }
@@ -9695,7 +9786,7 @@ function magTaxiTick(dt) {
       if (T.t > 0.6 && (T.go || pressed.has('punch') || p.atk || p.state === 'punch' || (typeof taps !== 'undefined' && taps.length))) {
         T.phase = 'paid'; T.t = 0; p.atk = null; setIdle(p);
         const paid = pubSpend(MAG_FARE);
-        popWord(p.x, p.y, 220, 'DOUBLE FARE!', true); sfx('jackpot');
+        popWord(p.x, p.y, 220, 'DOUBLE FARE!', true); sfx('jackpot'); magAch('mfare'); if (S.clothes === 0) magAch('mpants');
         T.line = paid ? '...Get in.' : 'An IOU? ...Fine. Get in.';
         say(p, paid ? 'Forty! Forty euro! Just drive!' : "I've got two euro and a promise.", 2.4, true);
         if (paid) popWord(p.x, p.y, 170, '-' + fmtN(MAG_FARE) + ' OFF YOUR TAB', false);
@@ -9850,7 +9941,7 @@ function updateMagBossCanon() {}   // (kept for the build's hook list)
 // the end of the chapter: the school uniform is unlocked (the outfit toggle comes with the uniform sheets)
 { const base = finishStage;
   finishStage = function () {
-    if (magOn() && S.key === 'mag_roof' && !settings.magUniform) { settings.magUniform = true; try { saveSettings(); } catch (e) {} }
+    if (magOn() && S.key === 'mag_roof') { magAch('cmag'); if (!settings.magUniform) { settings.magUniform = true; try { saveSettings(); } catch (e) {} } }
     return base.apply(this, arguments);
   };
 }
@@ -9870,7 +9961,7 @@ function magStagTick() {
   for (const p of players()) {
     if (Math.abs(p.x - by.x) < 150 && Math.abs(p.y - by.y) < 90) {
       by.spotted = true; run.magStag = (run.magStag || 0) + 1; addScore(1500); sfx('jackpot');
-      popWord(by.x, by.y, 220, 'STAG SPOTTED! ' + run.magStag + '/3', true); say(p, pick(['BYRON!', "There's the stag!", 'BYRON! Where are you GOING?']), 2, true);
+      popWord(by.x, by.y, 220, 'STAG SPOTTED! ' + run.magStag + '/3', true); if (run.magStag >= 3) magAch('mstag'); say(p, pick(['BYRON!', "There's the stag!", 'BYRON! Where are you GOING?']), 2, true);
       break;
     }
   }
@@ -9994,7 +10085,7 @@ function magTvDraw() {
 // every point scored on air counts double, and pulls in viewers
 { const base = addScore;
   addScore = function (n, raw) {
-    if (Number.isFinite(n) && n > 0 && magOnAir()) { S.viewers = (S.viewers || 0) + Math.round(n * 7); return base(n * 2, raw); }
+    if (Number.isFinite(n) && n > 0 && magOnAir()) { S.viewers = (S.viewers || 0) + Math.round(n * 7); if (S.viewers >= 100000) magAch('mtv'); return base(n * 2, raw); }
     return base(n, raw);
   };
 }
