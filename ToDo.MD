@@ -480,7 +480,9 @@ Byron's stag do, June 2012: a new chapter between Nightlife 2006 and Carp Diem. 
 - [ ] The taxi rank and the MC clash as pub cabinets
 - [x] Boss card art for the Rep, the Crawl Leader, the Headmaster, MC Ego and the Head of Security (V88)
 - [ ] Seb's boss card (Meshy's sign-in ran out half way: `meshy auth login`, then `python3 tools/v86/bosscards.py --make`, then add `'SEB (RAGING)': 'mseb'` to BOSS_ART in mag2012.js)
-- [ ] The chapter's own music: PixelLab makes it, but its audio files sit on a CDN the build machine can't reach, so it can't be pulled into the game from here. Either download the tracks by hand into `web/music/`, or write them with the soundtrack engine like the other chapters
+- [x] The chapter's own music (V88): seven PixelLab tracks (a stage theme each, plus a Magaluf boss theme), made into loops and wired in (`MAG_MUSIC`, `tools/v88/music.json`)
+- [ ] Tim: download the seven loops from the PixelLab music library into `web/music/v88/` (names and file names in `tools/v88/MUSIC.md`). PixelLab's file host is blocked from Claude's sessions. Until each file is there, its stage plays the track it had before
+- [ ] Once the files are in: match their loudness to the Version 85 tracks, and find the first beat of Kelly's track so the MC clash's beat ring follows it
 - [x] BlackBerry-era phone screen for the 2012 chats; the present-day group chat comes first (V88)
 
 ### Version 88 (30 November): Magaluf's neon, trophies, BlackBerry chats and the school uniform

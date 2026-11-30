@@ -81,7 +81,7 @@ if (!FOE_HIT.punch) FOE_HIT.punch = 'attack';   // the strangers who fight for K
 const MAG_G = (...a) => a;
 Object.assign(STAGES, {
   mag_check: { era: 2012, title: 'CHECK-IN', sub: "Magaluf. June 2012. Byron's stag do.", bg: 'mag_check', ft: 374, fb: 522, len: 3100,
-    music: 'beach', aggro: 3, aa: 0.4, intro: 'magIntro', magPool: 1600, magFloors: [[0, 374, 522], [1560, 410, 474]], waves: [
+    music: 'magcheck', aggro: 3, aa: 0.4, intro: 'magIntro', magPool: 1600, magFloors: [[0, 374, 522], [1560, 410, 474]], waves: [
       { at: 0, event: 'arrive' },
       { at: 320, groups: [MAG_G(['mtowel', 'R'], ['mlilo', 'L']), MAG_G(['mhen', 'R'], ['mtowel', 'R'])] },
       { at: 860, groups: [MAG_G(['mhen', 'R'], ['mhen', 'L'], ['mtowel', 'R']), MAG_G(['mlilo', 'R'], ['mbucket', 'R'])], food: 'gelato' },
@@ -90,7 +90,7 @@ Object.assign(STAGES, {
       { at: 2150, groups: [MAG_G(['mbucket', 'R'], ['mlilo', 'L'], ['mhen', 'R'], ['mtowel', 'R']), MAG_G(['mlilo', 'R'], ['mhen', 'L'], ['mtowel', 'R'])], food: 'gelato' },
       { at: 'end', boss: 'mrep', title: 'THE REP' }] },
   mag_strip: { era: 2012, title: 'SCHOOL DISCO', sub: '11pm. The strip. Fancy dress.', bg: 'mag_strip', ft: 428, fb: 516, len: 3820,
-    music: 'club', aggro: 3, aa: 0.45, intro: 'magStrip', outro: 'magSplit', magTv: true, waves: [
+    music: 'magstrip', aggro: 3, aa: 0.45, intro: 'magStrip', outro: 'magSplit', magTv: true, waves: [
       { at: 0, event: 'stripHow' },
       { at: 300, groups: [MAG_G(['mtout', 'R'], ['mdisco', 'L'], ['mshot', 'R']), MAG_G(['mdiscog', 'R'], ['mtout', 'R'])] },
       { at: 800, groups: [MAG_G(['mstag', 'R'], ['mstag', 'L'], ['mdisco', 'R']), MAG_G(['mshot', 'R'], ['mdiscog', 'L'], ['mtout', 'R'])], food: 'pizza' },
@@ -101,7 +101,7 @@ Object.assign(STAGES, {
       { at: 'end', event: 'clubDoor' },
       { at: 'end', boss: 'mhead', title: 'THE HEADMASTER' }] },
   mag_kelly: { era: 2012, title: 'BILLY NO MATES', sub: '1:10am. Kelly, on his own.', bg: 'mag_kelly', ft: 374, fb: 522, len: 3100,
-    music: 'lockdown', aggro: 3, aa: 0.45, intro: 'magKelly', magCanon: ['kelly', 'marc'], waves: [
+    music: 'magkelly', aggro: 3, aa: 0.45, intro: 'magKelly', magCanon: ['kelly', 'marc'], waves: [
       { at: 0, event: 'kellyHow' },
       { at: 220, groups: [MAG_G(['mstag', 'R'], ['mhen', 'R']), MAG_G(['mdisco', 'R'], ['mshot', 'L'])] },
       { at: 420, event: 'pantsRun' },
@@ -114,7 +114,7 @@ Object.assign(STAGES, {
       { at: 'end', event: 'mcHow' },
       { at: 'end', boss: 'mmc', title: 'MC EGO' }] },
   mag_tim: { era: 2012, title: 'DOWN TO YOUR PANTS', sub: '1:52am. Tim, on his own.', bg: 'mag_tim', ft: 425, fb: 522, len: 3100,
-    music: 'deepcover', aggro: 3, aa: 0.45, intro: 'magTim', outro: 'magTaxi', magCanon: ['tim', null], magPants: true, waves: [
+    music: 'magtim', aggro: 3, aa: 0.45, intro: 'magTim', outro: 'magTaxi', magCanon: ['tim', null], magPants: true, waves: [
       { at: 0, event: 'pantsHow' },
       { at: 260, groups: [MAG_G(['mtout', 'R'], ['mstag', 'L']), MAG_G(['mhen', 'R'], ['mshot', 'R'])] },
       { at: 700, groups: [MAG_G(['mstag', 'R'], ['mdisco', 'R'], ['mhen', 'L']), MAG_G(['mbucket', 'R'], ['mtout', 'R'])], food: 'pizza' },
@@ -124,7 +124,7 @@ Object.assign(STAGES, {
       { at: 1800, groups: [MAG_G(['mstag', 'R'], ['mstag', 'R'], ['mdisco', 'L']), MAG_G(['mtout', 'R'], ['mshot', 'R'])], food: 'chips' },
       { at: 'end', event: 'taxi' }] },
   mag_seb: { era: 2012, title: 'LOST PROPERTY', sub: '3:05am. Seb, Sam and Pearcy.', bg: 'mag_seb', ft: 408, fb: 522, len: 3100,
-    music: 'codered', aggro: 3, aa: 0.45, intro: 'magSeb', magCanon: ['seb', 'sam'], magRage: true, waves: [
+    music: 'magseb', aggro: 3, aa: 0.45, intro: 'magSeb', magCanon: ['seb', 'sam'], magRage: true, waves: [
       { at: 0, event: 'walletHow' },
       { at: 260, groups: [MAG_G(['mstag', 'R'], ['mbucket', 'R']), MAG_G(['mhen', 'R'], ['mdisco', 'L'], ['mtout', 'R'])] },
       { at: 760, groups: [MAG_G(['mdiscog', 'R'], ['mstag', 'R'], ['mshot', 'L']), MAG_G(['mbucket', 'R'], ['mhen', 'R'])], food: 'kebab' },
@@ -134,7 +134,7 @@ Object.assign(STAGES, {
       { at: 2300, groups: [MAG_G(['mporter', 'R'], ['mgown', 'R']), MAG_G(['msec', 'R'], ['mgown', 'L'])] },
       { at: 'end', event: 'knife' }] },
   mag_roof: { era: 2012, title: 'ROOFTOP RAMPAGE', sub: '4:00am. The Inn. Seb is on the roof.', bg: 'mag_roof', ft: 330, fb: 522, len: 3100,
-    music: 'heist', aggro: 3, aa: 0.45, intro: 'magRoof', outro: 'magWallet', magGaps: [[1180, 1270], [2280, 2370]], waves: [
+    music: 'magroof', aggro: 3, aa: 0.45, intro: 'magRoof', outro: 'magWallet', magGaps: [[1180, 1270], [2280, 2370]], waves: [
       { at: 0, event: 'roofArrive' },
       { at: 260, groups: [MAG_G(['mgown', 'R'], ['mporter', 'R']), MAG_G(['mgown', 'R'], ['msec', 'L'])] },
       { at: 800, groups: [MAG_G(['mporter', 'R'], ['mgown', 'R'], ['mgown', 'L']), MAG_G(['msec', 'R'], ['mporter', 'R'])], food: 'chips' },
@@ -145,8 +145,19 @@ Object.assign(STAGES, {
 // the painted pictures (tools/v64/stages.json): the tile counts and floors are filled in by tools/v86/longbg_keep.py
 const MAG_TILES = { mag_check: 4, mag_strip: 4, mag_kelly: 4, mag_tim: 4, mag_seb: 4, mag_roof: 4 };
 for (const k of MAG_KEYS) { MESHY_BG[k] = MAG_TILES[k]; ASSET_BG.push(...meshyFiles(k)); }
-MAG_KEYS.forEach(k => { BOSS_MUSIC[k] = 'bosselba'; });
-BOSS_MUSIC.mag_strip = 'boss2006'; BOSS_MUSIC.mag_roof = 'boss2006';
+MAG_KEYS.forEach(k => { BOSS_MUSIC[k] = 'magboss'; });   // Version 88: the chapter's own boss theme
+// Version 88: Magaluf's own soundtrack, made with PixelLab music in the Version 85 style (tools/v88/music.json). Each file in
+// web/music/v88/<key>.mp3 plays its intro once, then loops. Until a file is there (or with ?oldmusic in the address) the
+// stage plays the track it had before: a missing file falls back to `old`, exactly as a Version 85 track does.
+const MAG_MUSIC = { magcheck: ['beach', 41.517, 87.144, 115.6, 124], magstrip: ['club', 40.658, 95.732, 125.1, 128], magkelly: ['lockdown', 39.915, 100.672, 131.2, 130], magtim: ['deepcover', 35.434, 107.687, 143.1, 132], magseb: ['codered', 34.064, 88.981, 124.9, 140], magroof: ['heist', 44.35, 127.813, 153.2, 138], magboss: ['boss2006', 34.435, 92.044, 127.5, 150] };   // key: [track it replaces, loop start, loop end, file length, bpm]
+setTimeout(() => {
+  for (const k in MAG_MUSIC) {
+    const [was, from, to, end, bpm] = MAG_MUSIC[k], old = TRACKS[was];
+    TRACKS[k] = /[?&]oldmusic\b/.test(location.search) ? old : { src: 'music/v88/' + k + '.mp3', from, loop: to - from, end, vol: 1, bpm, fb: (old && old.fb) || 'garage', old };
+  }
+}, 0);
+BOSS_KEYS.add('magboss');
+
 // the chapter goes between Nightlife 2006 and Carp Diem; every stage on the route is numbered in order again
 ROUTE.splice(ROUTE.indexOf('arrival'), 0, ...MAG_KEYS);
 ROUTE.forEach((k, i) => { STAGES[k].n = i + 1; });
