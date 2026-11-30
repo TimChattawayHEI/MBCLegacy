@@ -342,6 +342,7 @@ function magBg() {
   meshyOver = function (k) {
     base(k);
     if (!magOn()) return;
+    magLightBg();   // Version 88: the night dimmed, the neon and lamps glowing (tools/v86/maglight.js)
     if (ST.magPool) {
       const x0 = Math.max(ST.magPool - cam.x, 0);
       ctx.save(); ctx.globalCompositeOperation = 'lighter';

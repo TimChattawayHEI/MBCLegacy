@@ -51,6 +51,9 @@ T3_SWAPS = [
      "light: [1.15, 0.85, 1.05] } },\n    { id: 'mag2012', name: 'MAGALUF 2012', keys: ROUTE.slice(iM, iC), mood: { world: [1.08, 0.92, 1.05], sky: [0.95, 0.8, 1.15], fog: 0x2a0a3a, light: [1.2, 0.9, 1.0] } },\n"),
 ]
 PAGE_ONLY = [
+    ('magaluf sprite light', "  if (!tint && ST && ST.era === 2001 && mode !== 'title') orpLightSprite(e, sh, idx * m.cell, row[0] * m.cell, m.cell, -m.ax * k, -m.ay * k, m.cell * k, m.cell * k, dir);   // Version 77\n",
+     "  if (!tint && ST && ST.era === 2001 && mode !== 'title') orpLightSprite(e, sh, idx * m.cell, row[0] * m.cell, m.cell, -m.ax * k, -m.ay * k, m.cell * k, m.cell * k, dir);   // Version 77\n"
+     "  else if (!tint && ST && ST.era === 2012 && mode !== 'title') magLightSprite(e, sh, idx * m.cell, row[0] * m.cell, m.cell, -m.ax * k, -m.ay * k, m.cell * k, m.cell * k, dir);   // Version 88: Magaluf's neon\n"),
     ('thumbs', "pegnine: 'meshy/pegnine_0', ramsden: 'meshy/ramsden_0' };",
      "pegnine: 'meshy/pegnine_0', ramsden: 'meshy/ramsden_0', mag_check: 'meshy/mag_check_2', mag_strip: 'meshy/mag_strip_0', mag_kelly: 'meshy/mag_kelly_0', mag_tim: 'meshy/mag_tim_1', mag_seb: 'meshy/mag_seb_3', mag_roof: 'meshy/mag_roof_0' };"),
     ('chapter sub', "nightlife: 'Up town', carpdiem: 'The fishery'", "nightlife: 'Up town', mag2012: 'The stag do', carpdiem: 'The fishery'"),
@@ -86,7 +89,10 @@ if '/* v85 lads */' not in s: sys.exit('v86_build: the v85 lads block is missing
 s = re.sub(r'/\* v85 lads \*/.*?/\* v85 lads end \*/', lambda m: lads, s, flags=re.S)
 
 start, end = '// V86 js start', '// V86 js end'
-block = start + '\n' + read(os.path.join(ROOT, 'tools', 'v86', 'mag2012.js')).rstrip('\n') + '\n' + end + '\n'
+# Version 88: the lights read off the paintings (tools/v86/lights.py) go in as MAG_LIGHT_AUTO, and the lighting after the chapter
+auto = 'const MAG_LIGHT_AUTO = ' + json.dumps(json.load(open(os.path.join(ROOT, 'tools', 'v86', 'lights.json'))), separators=(',', ':')) + ';   // tools/v86/lights.py\n'
+block = (start + '\n' + auto + read(os.path.join(ROOT, 'tools', 'v86', 'mag2012.js')).rstrip('\n') + '\n'
+         + read(os.path.join(ROOT, 'tools', 'v86', 'maglight.js')).rstrip('\n') + '\n' + end + '\n')
 if start in s: a = s.index(start); b = s.index(end) + len(end) + 1; s = s[:a] + block + s[b:]
 else: k = s.index('// V72 js end\n') + len('// V72 js end\n'); s = s[:k] + block + s[k:]
 open(PAGE, 'w', encoding='utf-8').write(s)
