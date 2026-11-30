@@ -47,6 +47,11 @@ LADS = {
             'frames': {'knee': {'pre': [1, 2, 3], 'hit': 4, 'post': [6, 7, 8]}, 'fall': [4, 5, 6, 8]}},
     'timpants': {'src': {'grab': 'q_knee'}, 'skip': {'hurt': [1, 2, 3], 'hurt2': [2], 'idle': [], 'hook': [9, 10]},   # Version 87: Tim in his pants (Magaluf 2012)
                  'frames': {'knee': {'pre': [1, 2], 'hit': 3, 'post': [5, 7, 8]}}},
+    'timu': {'src': {'grab': 'q_knee'}, 'skip': {'hurt2': [1, 2, 3], 'swing': [5, 6], 'bat': [12]}, 'frames': {'hook': {'pre': [1, 2, 3], 'hit': 10, 'post': [11, 12]}, 'swing': {'pre': [1, 2, 3], 'hit': 4, 'post': [7, 9, 12]}}},   # Version 88: school uniform
+    'sebu': {'src': {'grab': 'q_knee'}, 'skip': {'throw': [7, 8]}, 'frames': {'mini': [1, 6, 12, 12, 11, 9, 10]}},   # Version 88: school uniform (jab is the cross, quicker)
+    'kellyu': {'src': {'grab': 'q_knee', 'swing': 'q_cross', 'special': 'q_special2'}, 'skip': {},   # Version 88: school uniform (her swing is the big cross: every overhead take came out holding something)
+               'frames': {'spHold': [2, 3, 4, 5, 6], 'spBlow': [9, 10, 11, 12, 12]}},
+    'marcu': {'src': {'grab': 'q_knee', 'swing': 'q_cross'}, 'skip': {'knockdown': [1, 2, 3, 4]}},   # Version 88: school uniform (jab and swing are the cross)
     'byron': {'skip': {'swing': [5], 'knockdown': [3], 'dash': [1]},
               'frames': {'knee': {'pre': [2, 3, 4], 'hit': 5, 'post': [6, 7, 8]}}},
 }

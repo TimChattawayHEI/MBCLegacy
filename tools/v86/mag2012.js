@@ -263,6 +263,8 @@ setTimeout(() => Object.assign(ORP_HOW_SHORT, { 'POOL OLYMPICS': 'Knock them dow
   'LOST PROPERTY': "Seb's rage fills as he's hit: then he hits back harder.", 'ROOFTOP RAMPAGE': 'Jump the gaps between the roofs.', 'MC CLASH': 'Hit on the beat to win the crowd.' }), 0);   // declared further down the page (Version 79)
 
 // ---------------------------------------------------------------- trophies (Version 88; the list is declared further down the page)
+// Version 88: the bosses' intro cards (tools/v86/bosscards.py). Seb's card is still to paint.
+Object.assign(BOSS_ART, { 'THE REP': 'mrep', 'THE CRAWL LEADER': 'mcrawl', 'THE HEADMASTER': 'mhead', 'MC EGO': 'mmc', 'HEAD OF SECURITY': 'msecboss' });
 const MAG_ACH = [
   { id: 'cmag', name: 'Lost Property', what: 'Finish Magaluf 2012', tab: 2000 },
   { id: 'mtv', name: 'As Seen on TV', what: 'Pull in 100,000 viewers on the strip', tab: 2000 },
@@ -357,7 +359,23 @@ function magStart() {   // the first frame of a stage
   if (ST.magRage) S.rage = 0;
   if (ST.magGaps) S.gaps = ST.magGaps.map(g => g.slice());
 }
+// ---------------------------------------------------------------- school uniform (Version 88)
+// Every lad with a uniform sheet (<id>u, tools/v85/lad_sheet.py) wears it through the night in Magaluf; once the chapter's
+// finished, OUTFIT in the settings puts it on everywhere. Tim in his pants (timpants) and anything else that has taken over
+// a lad's sprite (Ash's special) are left alone.
+const MAG_NIGHT = ['mag_strip', 'mag_kelly', 'mag_tim', 'mag_seb', 'mag_roof'];
+const magUniformOf = id => (id && SPRITE_META[id + 'u'] && LAD_FRAMES[id + 'u']) ? id + 'u' : null;
+function magOutfitTick() {
+  const want = (S && ST && ST.era === 2012 && MAG_NIGHT.includes(S.key)) || (settings.magUniform && settings.outfit === 'uniform');
+  for (const e of (players() || []).concat(allies || [])) {
+    if (!e || !e.def || !e.def.id || e.stranger) continue;
+    const u = magUniformOf(e.def.id);
+    if (e.spForm && (e.spForm === 'timpants' || e.spForm !== u)) continue;
+    e.spForm = want && u ? u : null; e.spOutfit = !!e.spForm;   // spOutfit: still the lad underneath (draws his weapon)
+  }
+}
 function updateMag(dt) {
+  try { magOutfitTick(); } catch (e) { /* outfits optional */ }
   if (!magOn()) { if (player && (player.homeDef || player.spForm === 'timpants')) magCanonOff(); return; }
   if (!S.npcs) S.npcs = [];
   if (!S.magInit) magStart();

@@ -472,11 +472,25 @@ Byron's stag do, June 2012: a new chapter between Nightlife 2006 and Carp Diem. 
 - [ ] Tim: play it on a phone. Things to judge: the floor heights, the strangers, the clothes coming off, the taxi, the gaps on the roof, the MC clash's beat ring
 - [ ] Tim: where was Byron all night? (the last chat line is a placeholder; a comic page for it too)
 - [ ] Tim: check the new Meshy panels (some repeat a shop or the hotel hut; the bar's window appears twice)
-- [ ] The Shot Girl's new walk barely moves her legs: re-roll it
-- [ ] The OUTFIT toggle: school uniform rows for all nine lads (Seb has idle, walk, TV pose and the boss rows; Tim has idle, walk); Tim's blazer-off and shirt-off frames (he goes straight from his normal look to his pants for now)
-- [ ] Trophies: AS SEEN ON TV, DOUBLE FARE, WHERE'S THE STAG?, LOST PROPERTY, BARE MINIMUM; the taxi rank and the MC clash as pub cabinets
-- [ ] Boss card art for the Rep, the Crawl Leader, the Headmaster, MC Ego and Seb (Meshy, like V74); the chapter's own music (PixelLab, house style)
-- [ ] BlackBerry-era phone screen for the 2012 chats (they use the modern one for now)
+- [x] The Shot Girl's new walk barely moved her legs: re-rolled (V88)
+- [x] The OUTFIT toggle: school uniform sheets for Tim, Seb, Kelly and Marc (V88, see below)
+- [ ] Uniform sheets for the other five lads (Byron, Pearcy, Sam, Thet, Ash); Tim's blazer-off and shirt-off frames (he goes straight from his normal look to his pants for now)
+- [x] Trophies: AS SEEN ON TV, DOUBLE FARE, WHERE'S THE STAG?, LOST PROPERTY, BARE MINIMUM, MC MISTRE (V88)
+- [ ] The taxi rank and the MC clash as pub cabinets
+- [x] Boss card art for the Rep, the Crawl Leader, the Headmaster, MC Ego and the Head of Security (V88)
+- [ ] Seb's boss card (Meshy's sign-in ran out half way: `meshy auth login`, then `python3 tools/v86/bosscards.py --make`, then add `'SEB (RAGING)': 'mseb'` to BOSS_ART in mag2012.js)
+- [ ] The chapter's own music: PixelLab makes it, but its audio files sit on a CDN the build machine can't reach, so it can't be pulled into the game from here. Either download the tracks by hand into `web/music/`, or write them with the soundtrack engine like the other chapters
+- [x] BlackBerry-era phone screen for the 2012 chats; the present-day group chat comes first (V88)
+
+### Version 88 (30 November): Magaluf's neon, trophies, BlackBerry chats and the school uniform
+- [x] Dynamic lighting for every Magaluf stage (`tools/v86/maglight.js`, `tools/v86/lights.py`): the neon signs and lamps are found in the paintings and glow on their own layers (steady, buzzing, chasing), the night stages are dimmed so the neon carries them, the signs spill colour on the pavement, the club has beams and a mirror ball, the TV crew has a camera light, the taxis have headlights, and the lads and foes pick up the colour of the lights they walk past
+- [x] Six trophies for the chapter; finishing it unlocks the school uniform
+- [x] The 2012 chats on a BlackBerry (BBM, its keyboard and the time of night), opened by today's group chat
+- [x] School uniform sheets: `timu`, `sebu`, `kellyu`, `marcu` (`tools/v85/lad_sheet.py`, rows in `tools/v85/src/<lad>u`). The lads wear them on the night stages of Magaluf, and everywhere once OUTFIT is set to SCHOOL UNIFORM (in settings, after finishing the chapter). A lad in uniform still draws his weapon
+- [x] Boss intro cards: the Rep, the Crawl Leader, the Headmaster, MC Ego, the Head of Security
+- [ ] Seb, Kelly and Marc's specials (and their spinning elbows) are still their usual clothes: the special flashes them out of uniform. Re-draw them from the uniform frames
+- [ ] Seb's, Kelly's and Marc's punches turned their backs to the camera; their jabs now reuse the cross (Seb, Marc). Re-roll a proper jab if it looks samey
+- [ ] Tim: the uniforms on a phone, and the neon (too strong, too weak?)
 
 ## Carried over from the build plan
 

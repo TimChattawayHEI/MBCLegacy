@@ -51,6 +51,15 @@ T3_SWAPS = [
      "light: [1.15, 0.85, 1.05] } },\n    { id: 'mag2012', name: 'MAGALUF 2012', keys: ROUTE.slice(iM, iC), mood: { world: [1.08, 0.92, 1.05], sky: [0.95, 0.8, 1.15], fog: 0x2a0a3a, light: [1.2, 0.9, 1.0] } },\n"),
 ]
 PAGE_ONLY = [
+    ('outfit row', "    { id: 'light', label: 'LIGHTING', val: settings.light === 'low' ? 'LOW' : 'FULL' },\n  ].filter(r => (!r.touch || touchUI || (r.id === 'buzz' && canBuzz())) && (!r.voice || voxCan()));",
+     "    { id: 'light', label: 'LIGHTING', val: settings.light === 'low' ? 'LOW' : 'FULL' },\n"
+     "    { id: 'outfit', label: 'OUTFIT', val: settings.outfit === 'uniform' ? 'SCHOOL UNIFORM' : 'USUAL', unl: true },   // Version 88: unlocked by finishing Magaluf 2012\n"
+     "  ].filter(r => (!r.touch || touchUI || (r.id === 'buzz' && canBuzz())) && (!r.voice || voxCan()) && (!r.unl || settings.magUniform));"),
+    ('outfit set', "  else if (id === 'light') settings.light = settings.light === 'low' ? 'full' : 'low';\n  saveSettings();",
+     "  else if (id === 'light') settings.light = settings.light === 'low' ? 'full' : 'low';\n"
+     "  else if (id === 'outfit') settings.outfit = settings.outfit === 'uniform' ? 'usual' : 'uniform';   // Version 88\n  saveSettings();"),
+    ('outfit weapons', "  if (wk && !worn && !e.spForm && !(isFoe && F.ownWeapon)",
+     "  if (wk && !worn && (!e.spForm || e.spOutfit) && !(isFoe && F.ownWeapon)"),   # Version 88: a lad in his school uniform still holds his weapon
     ('magaluf sprite light', "  if (!tint && ST && ST.era === 2001 && mode !== 'title') orpLightSprite(e, sh, idx * m.cell, row[0] * m.cell, m.cell, -m.ax * k, -m.ay * k, m.cell * k, m.cell * k, dir);   // Version 77\n",
      "  if (!tint && ST && ST.era === 2001 && mode !== 'title') orpLightSprite(e, sh, idx * m.cell, row[0] * m.cell, m.cell, -m.ax * k, -m.ay * k, m.cell * k, m.cell * k, dir);   // Version 77\n"
      "  else if (!tint && ST && ST.era === 2012 && mode !== 'title') magLightSprite(e, sh, idx * m.cell, row[0] * m.cell, m.cell, -m.ax * k, -m.ay * k, m.cell * k, m.cell * k, dir);   // Version 88: Magaluf's neon\n"),
