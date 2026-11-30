@@ -364,13 +364,19 @@ function magStart() {   // the first frame of a stage
 // finished, OUTFIT in the settings puts it on everywhere. Tim in his pants (timpants) and anything else that has taken over
 // a lad's sprite (Ash's special) are left alone.
 const MAG_NIGHT = ['mag_strip', 'mag_kelly', 'mag_tim', 'mag_seb', 'mag_roof'];
+const MAG_TIM_FORMS = ['timu', 'timb', 'tims'];   // Tim's uniform, then shirt and tie, then bare-chested
 const magUniformOf = id => (id && SPRITE_META[id + 'u'] && LAD_FRAMES[id + 'u']) ? id + 'u' : null;
 function magOutfitTick() {
   const want = (S && ST && ST.era === 2012 && MAG_NIGHT.includes(S.key)) || (settings.magUniform && settings.outfit === 'uniform');
   for (const e of (players() || []).concat(allies || [])) {
     if (!e || !e.def || !e.def.id || e.stranger) continue;
-    const u = magUniformOf(e.def.id);
-    if (e.spForm && (e.spForm === 'timpants' || e.spForm !== u)) continue;
+    let u = magUniformOf(e.def.id);
+    // Down to Your Pants: Tim's uniform comes off a piece at a time (blazer, tie, shirt, trousers), so his look follows it
+    if (u && e.def.id === 'tim' && magOn() && ST.magPants && S.clothes != null && S.clothes > 0) {
+      const f = S.clothes >= 4 ? 'timu' : S.clothes >= 2 ? 'timb' : 'tims';
+      if (SPRITE_META[f] && LAD_FRAMES[f]) u = f;
+    }
+    if (e.spForm && (e.spForm === 'timpants' || (e.spForm !== u && !MAG_TIM_FORMS.includes(e.spForm)))) continue;
     e.spForm = want && u ? u : null; e.spOutfit = !!e.spForm;   // spOutfit: still the lad underneath (draws his weapon)
   }
 }

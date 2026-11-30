@@ -475,7 +475,7 @@ Byron's stag do, June 2012: a new chapter between Nightlife 2006 and Carp Diem. 
 - [x] The Shot Girl's new walk barely moved her legs: re-rolled (V88)
 - [x] The OUTFIT toggle: school uniform sheets for Tim, Seb, Kelly and Marc (V88, see below)
 - [x] Uniform sheets for the other five lads: Byron, Pearcy, Sam, Thet, Ash (V88), so all nine lads have one
-- [ ] Tim's blazer-off and shirt-off frames (he goes straight from his normal look to his pants for now)
+- [x] Tim's blazer-off and shirt-off looks (V88): two more full sheets, `timb` (shirt and tie) and `tims` (bare-chested), so the strip-down goes uniform, shirt and tie, bare chest, pants
 - [x] Trophies: AS SEEN ON TV, DOUBLE FARE, WHERE'S THE STAG?, LOST PROPERTY, BARE MINIMUM, MC MISTRE (V88)
 - [ ] The taxi rank and the MC clash as pub cabinets
 - [x] Boss card art for the Rep, the Crawl Leader, the Headmaster, MC Ego and the Head of Security (V88)
@@ -489,7 +489,7 @@ Byron's stag do, June 2012: a new chapter between Nightlife 2006 and Carp Diem. 
 - [x] The 2012 chats on a BlackBerry (BBM, its keyboard and the time of night), opened by today's group chat
 - [x] School uniform sheets for all nine lads: `timu`, `sebu`, `kellyu`, `marcu`, `byronu`, `samu`, `pearcyu`, `thetu`, `ashu` (`tools/v85/lad_sheet.py`, rows in `tools/v85/src/<lad>u`). Byron's stag cameo walks past in his too. The lads wear them on the night stages of Magaluf, and everywhere once OUTFIT is set to SCHOOL UNIFORM (in settings, after finishing the chapter). A lad in uniform still draws his weapon
 - [x] Boss intro cards: the Rep, the Crawl Leader, the Headmaster, MC Ego, the Head of Security
-- [ ] Every lad but Tim still does his special and spinning elbow in his usual clothes: the special flashes him out of uniform. Re-draw them from the uniform frames
+- [x] Every lad's special and second move redrawn in uniform (V88), so nobody flashes out of it any more
 - [ ] The jabs kept turning the lads' backs to the camera, so most of them reuse the cross as the jab (only Tim and Kelly have their own). Re-roll a proper jab if it looks samey
 - [ ] Tim: the uniforms on a phone, and the neon (too strong, too weak?)
 
