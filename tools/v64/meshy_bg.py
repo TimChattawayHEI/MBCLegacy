@@ -271,7 +271,10 @@ def loop(stage, c):
 for stage in ([] if sys.argv[1:] == ['--none'] else sys.argv[1:] or list(CFG)):
     c = CFG[stage]
     if 'loop' in c: loop(stage, c); continue
-    full = fit(floormatch(skyfill(skytone(grade(patch(stitch(stage, c['panels']), stage, c), c), c), c), c), c)
+    if c.get('strip'):   # Version 89 (tools/v89/scene.py): the stage painted as one continuous strip; its old panels, repaints and fixes are not used
+        c = dict(c, patches=[], fixes=[]); raw = Image.open(os.path.join(HERE, 'img', stage, c['strip'] + '.webp')).convert('RGB')
+    else: raw = stitch(stage, c['panels'])
+    full = fit(floormatch(skyfill(skytone(grade(patch(raw, stage, c), c), c), c), c), c)
     full, sky = parasky(full, stage, c)
     for f in os.listdir(OUT):
         if f.startswith(stage + '_') and (f[len(stage) + 1:-4].isdigit() or f == stage + '_sky.png'): os.remove(os.path.join(OUT, f))

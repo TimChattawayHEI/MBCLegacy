@@ -522,7 +522,8 @@
     "band",
     170
    ]
-  ]
+  ],
+  "strip": "strip89"
  },
  "mag_strip": {
   "panels": [
@@ -580,7 +581,8 @@
     688,
     768
    ]
-  ]
+  ],
+  "strip": "strip89"
  },
  "mag_kelly": {
   "panels": [
@@ -615,7 +617,8 @@
     "band",
     170
    ]
-  ]
+  ],
+  "strip": "strip89"
  },
  "mag_tim": {
   "panels": [
@@ -650,7 +653,8 @@
     "band",
     170
    ]
-  ]
+  ],
+  "strip": "strip89"
  },
  "mag_seb": {
   "panels": [
@@ -679,7 +683,8 @@
     "band3",
     "band"
    ]
-  ]
+  ],
+  "strip": "strip89"
  },
  "mag_roof": {
   "panels": [
@@ -713,6 +718,7 @@
     "band3",
     "band"
    ]
-  ]
+  ],
+  "strip": "strip89"
  }
 }

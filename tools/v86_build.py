@@ -101,7 +101,8 @@ start, end = '// V86 js start', '// V86 js end'
 # Version 88: the lights read off the paintings (tools/v86/lights.py) go in as MAG_LIGHT_AUTO, and the lighting after the chapter
 auto = 'const MAG_LIGHT_AUTO = ' + json.dumps(json.load(open(os.path.join(ROOT, 'tools', 'v86', 'lights.json'))), separators=(',', ':')) + ';   // tools/v86/lights.py\n'
 block = (start + '\n' + auto + read(os.path.join(ROOT, 'tools', 'v86', 'mag2012.js')).rstrip('\n') + '\n'
-         + read(os.path.join(ROOT, 'tools', 'v86', 'maglight.js')).rstrip('\n') + '\n' + end + '\n')
+         + read(os.path.join(ROOT, 'tools', 'v86', 'maglight.js')).rstrip('\n') + '\n'
+         + read(os.path.join(ROOT, 'tools', 'v89', 'alive.js')).rstrip('\n') + '\n' + end + '\n')   # Version 89: the Magaluf stages' moving scenery
 if start in s: a = s.index(start); b = s.index(end) + len(end) + 1; s = s[:a] + block + s[b:]
 else: k = s.index('// V72 js end\n') + len('// V72 js end\n'); s = s[:k] + block + s[k:]
 open(PAGE, 'w', encoding='utf-8').write(s)
