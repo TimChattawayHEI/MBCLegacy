@@ -142,3 +142,15 @@ Special and mini are each lad's usual ones. Hit flashes the model painted into s
 ## Version 88: specials in uniform, and Tim's strip-down
 - u_special and u_mini on Seb, Kelly, Marc, Byron, Sam, Pearcy, Thet and Ash (plus u_mini on Tim), each from that lad's uniform frame, copying the move on his usual sheet (Kelly's thumb blow and BMX, Marc's sky-point and boomerang, Byron's whistle and slide tackle, Sam's yawn and business card, Pearcy's pill and powder cloud, Thet's belly-crawl ambush and low sweep, Ash standing to attention and his roundhouse, Seb's radio call and elbow).
 - Tim's in-between looks, edits of his uniform frame: timb (shirt and tie, blazer off) https://api.pixellab.ai/mcp/images/bf789d26-008e-45b4-a365-251592ff764d/download, rows b_idle 496f6625 b_walk 41349e54 b_jab c6840918 (turned his back: jab is the cross) b_cross c3d8b177 b_kick 0a091e39 and tb_* (jumpkick, hurts, knockdown, run, jump, dazed, held, dash, knee, throw, pickup, victory, bat, special, mini); tims (bare-chested) https://api.pixellab.ai/mcp/images/258a555e-e39c-44c8-bcc3-09248a89a9dc/download, rows s_idle2 ccb14a78 s_walk 15aad1c8 s_jab fe3193ce s_cross ceb59c9d s_kick 4bc303c9 and ts_* (the same set).
+
+## Version 88b: Shot Girl v3 (the old character was drawn cut off at the hips)
+Character d0c059e3-b093-4ff9-b53f-df9fc423505e (64, side view, full length). Rows from the south-east rotation as the start frame
+(https://backblaze.pixellab.ai/file/pixellab-characters/1042f8ba-2c2f-47b3-be12-8da02f66abe6/d0c059e3-b093-4ff9-b53f-df9fc423505e/rotations/south-east.png), east:
+q_idle c5d2f193, q_walk 0a540302, q_attack a2e4959b, q_hurt_head 8e613dfc (frames 1-3 have a hit flash: skipped), q_hurt_body 6bda5af6 (3 and 7 skipped),
+q_knockdown b8414d95 (17 frames), q_dazed 6de1b1cc, q_held 1973747d, q_throw 4c50d036. Skips in `tools/v85/foes/overrides.json`.
+Old character 211d7028 (Shot Girl v2) and its f_* tries 752ed5fb.. are not used.
+
+## Version 88b: the joins repainted (Meshy, `tools/v88/meshy_band.py`)
+Every join on the six stages (`tools/v64/img/mag_*/bandN.webp`), then narrower bands over what was left: mag_check band2b (BAND 340, the
+street climbing steps onto the terrace) and edge2, mag_strip edge1 and edge1b, mag_kelly edge1, mag_tim edge2, mag_roof band1b (no second
+upside-down house). All listed in "patches" in `tools/v64/stages.json`.

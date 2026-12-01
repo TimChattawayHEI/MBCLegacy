@@ -471,7 +471,7 @@ Byron's stag do, June 2012: a new chapter between Nightlife 2006 and Carp Diem. 
 - [x] Test `tools/v86/test.py` plays all six stages with a bot and checks each scrolls
 - [ ] Tim: play it on a phone. Things to judge: the floor heights, the strangers, the clothes coming off, the taxi, the gaps on the roof, the MC clash's beat ring
 - [ ] Tim: where was Byron all night? (the last chat line is a placeholder; a comic page for it too)
-- [ ] Tim: check the new Meshy panels (some repeat a shop or the hotel hut; the bar's window appears twice)
+- [ ] Tim: check the new Meshy panels (some repeat a shop or the hotel hut; the bar's window appears twice). V88b repainted the joins, which took out some of the repeats
 - [x] The Shot Girl's new walk barely moved her legs: re-rolled (V88)
 - [x] The OUTFIT toggle: school uniform sheets for Tim, Seb, Kelly and Marc (V88, see below)
 - [x] Uniform sheets for the other five lads: Byron, Pearcy, Sam, Thet, Ash (V88), so all nine lads have one
@@ -494,6 +494,19 @@ Byron's stag do, June 2012: a new chapter between Nightlife 2006 and Carp Diem. 
 - [x] Every lad's special and second move redrawn in uniform (V88), so nobody flashes out of it any more
 - [ ] The jabs kept turning the lads' backs to the camera, so most of them reuse the cross as the jab (only Tim and Kelly have their own). Re-roll a proper jab if it looks samey
 - [ ] Tim: the uniforms on a phone, and the neon (too strong, too weak?)
+
+### Version 88b (30 November): Tim's bug list from playing Magaluf on his phone
+- [x] The scenes didn't join up ("three separate images stuck together"): every join on all six stages repainted. A grey band is blanked round each join and Meshy paints it afresh (`tools/v88/meshy_band.py`, `tools/v88/fix_seams.py`); `meshy_bg.py` matches the repaint's colour to the picture round it and joins it along the least visible line instead of a straight fade. Check-in's street now climbs a few steps up onto the pool terrace; the strip's kerb and road run on from the start. A second, narrower band went over the four places where the first one cut a sign or the pool in half, and the roof's second upside-down house was painted out
+- [x] The taxi drove backwards along the pavement: the cab faces the way it drives now, and pulls into the taxi bay on the road behind the pavement (the lad walks to the kerb to get in)
+- [x] On the roof you looked like Seb but the portrait and the special were your own lad: the uniform of the lad you played on the stage before stayed on after the roof gave your own lad back. A uniform the game put on is now always swapped for the right one (and taken off when the lad changes)
+- [x] The roof gaps were black boxes: drawn as a drop now, the parapet broken at the back with the night beyond, the far block's inner wall lit (it shifts as you scroll), darkness, the pool glinting at the front, a concrete lip either side
+- [x] Seb walked straight across the gaps in the end fight: he hops them now, gets knocked back to his own side, and a leap that would land in one lands on the far side. Foes at a gap wait a beat and hop it in an arc (no more standing at the edge for ages, no more teleporting); the mates hop it to follow you; anyone knocked into one still goes in the pool
+- [x] Boss fights were hit, get knocked down, repeat. Every Magaluf boss now: covers up after six quick hits (GUARD!, hits bounce off) then shoves, so mashing stops working and the damage goes in his openings; at half health SECOND WIND (a shock ring to jump, then new moves): his rain (beach balls, board rubbers, bottles, Seb's suitcase, radios) landing on rings marked on the floor round you, and for the Rep, MC Ego and the Head of Security a big leap (BELLY FLOP, STAGE DIVE, BODY SLAM) that leaves him STUCK and dazed if it misses
+- [x] The Shot Girl still had no legs: her PixelLab character itself was drawn cut off at the hips, so every row made from it was too. A new full-length character (Shot Girl v3, `tools/v86/ART_LOG.md`) and all nine rows redrawn; she's now the same height as the Hen and the School Disco Girl
+- [ ] Tim: play the bosses again and say if the guard is too strict (six hits in two and a half seconds) and whether the second-wind moves are fair
+- [x] Tim: "the text conversations are very short and not a lot of depth to the jokes". All ten Magaluf chats rewritten, most about twice as long, with the night's jokes planted early and paid off later: Seb's "safe place" (Learnt my lesson in 2006... the wallet was in it all along), Tim packing one pair of pants, Marc refusing to pay for anything (then buying three buckets, then walking everywhere: "Character building"), Sam asleep wherever he sits down, Byron looking 12 (with a pencil case), Kelly renamed Big Kev by a hen do, and nobody, Byron included, knowing where Byron was ("...Long story", left for Tim to fill in)
+- [ ] Tim: read the new chats and change anything that isn't how the lads talk (they're in `tools/v86/mag2012.js`, `Object.assign(CHATS, ...)`)
+- [ ] "The jump stops working" in the end fight: it was Seb walking over the gap; if Tim meant his own jump button stopped working, that still needs looking at (could not make it happen in the headless test)
 
 ## Carried over from the build plan
 
