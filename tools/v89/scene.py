@@ -156,16 +156,20 @@ def final(stage):
     need_w = round(json.load(open(os.path.join(V64, 'stages.json')))[stage]['len'] * PW / 960) + 8
     strip.crop((0, 0, min(strip.width, need_w), PH)).save(os.path.join(V64, 'img', stage, 'strip89.webp'), lossless=True); print('final', stage, strip.size)
 
-def band(stage, x, hb=170):
+def band(stage, x, hb=None):
+    hb = hb or int(os.environ.get('HB', 170))
     """--band x: blank a 2*hb wide band of the finished strip round x (a cut that's left) and have Meshy paint it afresh,
     then join the repaint back along the least visible lines either side. Saves the strip again."""
     D = os.path.join(WORK, stage + '_89'); sp = os.path.join(V64, 'img', stage, 'strip89.webp')
-    strip = Image.open(sp).convert('RGB'); x0 = x - PW // 2
-    cv = strip.crop((x0, 0, x0 + PW, PH)); cv.paste((128, 128, 128), (PW // 2 - hb, 0, PW // 2 + hb, PH)); cp = os.path.join(D, 'band%d_canvas.png' % x); cv.save(cp)
+    strip = Image.open(sp).convert('RGB'); x0 = max(0, min(x - PW // 2, strip.width - PW)); m = x - x0   # near an end the band sits off-centre
+    cv = strip.crop((x0, 0, x0 + PW, PH)); cv.paste((128, 128, 128), (m - hb, 0, m + hb, PH)); cp = os.path.join(D, 'band%d_canvas.png' % x); cv.save(cp)
     prompt = ("This is a pixel art background for a side-scrolling beat 'em up game with a flat grey band down the middle that is still to be painted, top to bottom. "
               "Keep the painted left and right parts exactly as they are, pixel for pixel, and paint the grey band so the left part carries on into the right part as one continuous scene: "
               "every building, wall, roof line, parapet, kerb, pavement line, floor and the sky continuing smoothly across, at the same height and in the same perspective, in exactly the same style. "
-              + SCENES[stage]['look'] + "No people standing on the ground, nothing grey left.")
+              + SCENES[stage]['look'] + "No people standing on the ground, nothing grey left. "
+              "IMPORTANT: do not write any letters, words or numbers anywhere in the grey band. Any neon sign you paint there is a picture only "
+              "(a cocktail glass, a star, a beer mug, a music note, a palm tree). Where the edge of the grey band cuts through an existing sign, "
+              "do not continue that sign: paint plain wall, shelves or lights there instead.")
     best = None
     for t in range(int(os.environ.get('TRIES', 4))):
         im = meshy_free(stage + '_89', 'band%d_%d' % (x, t), prompt, [cp])
@@ -180,7 +184,7 @@ def band(stage, x, hb=170):
             path = np.zeros(PH, int); path[-1] = int(cost[-1].argmin())
             for r in range(PH - 1, 0, -1): path[r - 1] = path[r] + back[r, path[r]]
             return path + z0, float(diff[np.arange(PH), path + z0].mean())
-        m = PW // 2; lp, ls = cut(m - hb - 160, m - hb + 4); rp, rs = cut(m + hb - 4, m + hb + 160)
+        lp, ls = cut(max(1, m - hb - 160), m - hb + 4); rp, rs = cut(m + hb - 4, min(PW - 1, m + hb + 160))
         score = ls + rs + cut_score_band(p, m, hb)
         print(stage, 'band', x, 'try', t, round(score, 1), flush=True)
         if best is None or score < best[0]: best = (score, p, lp, rp)
