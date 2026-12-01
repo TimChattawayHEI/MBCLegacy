@@ -47,7 +47,7 @@ Object.assign(FOES, {
   mmc: { name: 'MC EGO', hp: 420, speed: 110, dmg: 11, scale: 1.02, beatenWord: 'MIC DROPPED!', beatenLine: '...Who IS this guy?',
     sub: "Resident MC. He's never lost a clash.", intro: ['Who let HIM on the mic?', 'This is MY crowd, bruv.'],
     lines: ['Bars! BARS!', 'Make some noise!', "Is that your best?", 'Hands in the air!'], tick: (b, dt, rage) => magMc(b, dt, rage) },
-  mseb: { name: 'SEB (RAGING)', hp: 440, speed: 120, dmg: 10, scale: 1.0, beatenWord: 'CALMED DOWN!', beatenLine: "...It's in my suitcase, isn't it.",
+  mseb: { name: 'SEB (RAGING)', hp: 720, speed: 125, dmg: 12, scale: 1.0, beatenWord: 'CALMED DOWN!', beatenLine: "...It's in my suitcase, isn't it.",
     sub: 'Lost wallet. Butter knife. Roof.', intro: ['WHERE IS MY WALLET?!', 'NOBODY LEAVES THIS ROOF.'],
     lines: ['MY WALLET!', 'First the watch. Now THIS.', 'WHO TOOK IT?!', 'I AM CALM.'], tick: (b, dt, rage) => magSebBoss(b, dt, rage) },
   msecboss: { name: 'HEAD OF SECURITY', hp: 440, speed: 96, dmg: 13, scale: 1.12, beatenWord: 'OFF DUTY!', beatenLine: '...I am not paid enough for this.',
@@ -175,7 +175,8 @@ if (FOE_FRAMES.msec) FOE_FRAMES.msecboss = FOE_FRAMES.msec;
   if (F.mhead) { F.mhead.wind = { detWind: 'detention' }; F.mhead.hits = { det: 'detention' }; }
   if (F.mcrawl) { F.mcrawl.wind = { rallyWind: 'rally' }; F.mcrawl.hits = { rallying: 'rally' }; }
   if (F.mmc) { F.mmc.wind = { spitWind: 'spit', hypeWind: 'hype' }; F.mmc.hits = { spit: 'spit', hype: 'hype' }; }
-  if (F.mseb) { F.mseb.wind = { rantWind: 'rant', leapWind: 'tvpose' }; F.mseb.hits = { rant: 'rant', leap: 'tvpose' }; }
+  if (F.mseb) { F.mseb.wind = { rantWind: 'rant', leapWind: 'tvpose', scWind: 'attack', sc3w: 'attack', chargeWind: 'attack', poseWind: 'tvpose' };
+    F.mseb.hits = { rant: 'rant', leap: 'tvpose', sc1: 'attack', sc2: 'attack', sc3: 'attack', charge: 'attack', pose: 'tvpose' }; }   // Version 89: the combo, RAMPAGE and EVERYBODY OUT
   // Version 88: the boss layer's moves on rows each boss already has: second wind and the rain on his own big move
   // (the Rep's shout, the Headmaster's detention, MC Ego's hype, Seb's TV pose), the guard, shove and leap on his attack
   const own = { mrep: 'shout', mhead: 'detention', mmc: 'hype', mseb: 'tvpose', msecboss: 'attack' };   // rows shaped like a move (pre, hit, post)
@@ -191,7 +192,7 @@ if (!FOE_HIT.punch) FOE_HIT.punch = 'attack';   // the strangers who fight for K
 const MAG_G = (...a) => a;
 Object.assign(STAGES, {
   mag_check: { era: 2012, title: 'CHECK-IN', sub: "Magaluf. June 2012. Byron's stag do.", bg: 'mag_check', ft: 374, fb: 522, len: 3100,
-    music: 'magcheck', aggro: 3, aa: 0.4, intro: 'magIntro', magPool: 1600, magFloors: [[0, 374, 522], [1560, 410, 474]], waves: [
+    music: 'magcheck', aggro: 3, aa: 0.4, intro: 'magIntro', magPool: 1950, magFloors: [[0, 374, 522], [1560, 386, 428]], waves: [
       { at: 0, event: 'arrive' },
       { at: 320, groups: [MAG_G(['mtowel', 'R'], ['mlilo', 'L']), MAG_G(['mhen', 'R'], ['mtowel', 'R'])] },
       { at: 860, groups: [MAG_G(['mhen', 'R'], ['mhen', 'L'], ['mtowel', 'R']), MAG_G(['mlilo', 'R'], ['mbucket', 'R'])], food: 'gelato' },
@@ -1077,69 +1078,145 @@ function magGapsTick(dt) {
     if (dir === (a.x < mid ? -1 : 1)) a.x = a.x < mid ? g[0] - 2 : g[1] + 2; else magHopStart(a, g, dir, false);
   }
 }
-// the gap between the blocks, drawn as a drop running from the back of the roof to the front: the parapet broken at the
-// back (the night beyond it), the far block's inner wall lit on the side away from you (it shifts as the camera moves,
-// so the drop has depth), darkness below, the pool far down glinting at the front, and a concrete lip on both edges
+// the gap between the blocks (Version 89, redrawn to sit in the new paintings): the parapet broken at the back with the
+// night beyond, then looking down the hotel's inside wall, stucco lit warm by its windows and balcony lights, to the pool
+// glowing turquoise far below at the front, with a concrete lip and a dark shadow either side
 function magGapsDraw() {
   for (const [x0, x1] of S.gaps) {
-    const a = x0 - cam.x, b = x1 - cam.x; if (b < -60 || a > W + 60) continue;
-    const back = FT - 46, top = FT - 10, mid = (a + b) / 2;
+    const a = Math.round(x0 - cam.x), b = Math.round(x1 - cam.x); if (b < -60 || a > W + 60) continue;
+    const back = FT - 46, top = FT - 10, w = b - a;
     ctx.save();
-    // the gap in the parapet: the night beyond
-    let g = ctx.createLinearGradient(0, back, 0, top); g.addColorStop(0, '#141a36'); g.addColorStop(1, '#0c1026');
-    ctx.fillStyle = g; ctx.fillRect(Math.round(a + 10), back, Math.round(b - a - 20), top - back + 1);
-    for (let i = 0; i < 5; i++) { const lx = a + 14 + ((i * 29 + (x0 >> 3)) % Math.max(1, b - a - 28)); ctx.fillStyle = ['#ffd36b', '#ff6fb1', '#7fe3ff'][i % 3]; ctx.globalAlpha = 0.5 + 0.4 * Math.sin(time * 2 + i * 1.7); ctx.fillRect(Math.round(lx), Math.round(back + 14 + (i % 3) * 7), 2, 2); }
-    ctx.globalAlpha = 1;
-    // the drop itself
-    g = ctx.createLinearGradient(0, top, 0, H); g.addColorStop(0, '#0b0e1d'); g.addColorStop(0.7, '#05060d'); g.addColorStop(1, '#081420');
-    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(a + 10, top); ctx.lineTo(b - 10, top); ctx.lineTo(b, H); ctx.lineTo(a, H); ctx.closePath(); ctx.fill();
-    // the inner wall you can see: the one on the far side of the gap from the middle of the screen
-    const off = mid - W / 2, side = off > 0 ? 1 : -1, fw = clamp(Math.abs(off) * 0.05, 3, 20);
-    const ex0 = side > 0 ? b - 10 : a + 10, ex1 = side > 0 ? b : a;   // that wall's edge, at the back and at the front
-    g = ctx.createLinearGradient(0, top, 0, H); g.addColorStop(0, 'rgba(150,165,215,0.55)'); g.addColorStop(1, 'rgba(70,80,120,0.35)');
-    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(ex0, top); ctx.lineTo(ex0 - side * fw * 0.6, top); ctx.lineTo(ex1 - side * fw, H); ctx.lineTo(ex1, H); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = 'rgba(20,24,44,0.6)'; ctx.lineWidth = 1;   // floor lines on that wall
-    for (let y = top + 14; y < H; y += 26) { const k = (y - top) / (H - top), x = ex0 + (ex1 - ex0) * k; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - side * fw * (0.6 + 0.4 * k), y + 3); ctx.stroke(); }
-    // the pool, far below, at the front
-    ctx.globalCompositeOperation = 'lighter';
-    g = ctx.createLinearGradient(0, H - 70, 0, H); g.addColorStop(0, 'rgba(30,140,180,0)'); g.addColorStop(1, 'rgba(50,190,230,0.45)');
-    ctx.fillStyle = g; ctx.fillRect(Math.round(a + 4), H - 70, Math.round(b - a - 8), 70);
-    ctx.fillStyle = 'rgba(200,255,255,0.45)';
-    for (let i = 0; i < 5; i++) { const u = ((i * 41 + time * 18 * (i % 2 ? 1 : -1)) % 60 + 60) % 60 / 60; ctx.fillRect(Math.round(a + 8 + (b - a - 24) * u), H - 22 + (i % 3) * 7, 7, 1); }
-    ctx.globalCompositeOperation = 'source-over';
-    // the roof edges: a concrete lip either side, lit along the top, a dark shadow line under it
-    for (const [e0, e1, s2] of [[a, a + 10, -1], [b, b - 10, 1]]) {
-      ctx.fillStyle = '#cfd3de'; ctx.beginPath(); ctx.moveTo(e1 - s2 * 4, top); ctx.lineTo(e1 + s2 * 2, top); ctx.lineTo(e0 + s2 * 2, H); ctx.lineTo(e0 - s2 * 5, H); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.beginPath(); ctx.moveTo(e1 + s2 * 2, top); ctx.lineTo(e1 + s2 * 4, top); ctx.lineTo(e0 + s2 * 5, H); ctx.lineTo(e0 + s2 * 2, H); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(a + 10, back); ctx.lineTo(b - 10, back); ctx.lineTo(b, H); ctx.lineTo(a, H); ctx.closePath(); ctx.clip();
+    // the night beyond the broken parapet
+    let g = ctx.createLinearGradient(0, back, 0, top); g.addColorStop(0, '#1b2350'); g.addColorStop(1, '#2a2f5a');
+    ctx.fillStyle = g; ctx.fillRect(a, back, w, top - back);
+    // the hotel's inside wall going down: stucco, darker further down, then the pool
+    const poolY = H - 92;
+    g = ctx.createLinearGradient(0, top, 0, poolY); g.addColorStop(0, '#5a5f86'); g.addColorStop(1, '#2b2f4e');
+    ctx.fillStyle = g; ctx.fillRect(a, top, w, poolY - top);
+    // floors of the hotel: a balcony slab, a rail, two windows each, some lit
+    for (let r = 0, y = top + 8; y < poolY - 14; r++, y += 30) {
+      ctx.fillStyle = 'rgba(20,22,40,0.55)'; ctx.fillRect(a, y + 22, w, 3);                       // the balcony slab's shadow
+      ctx.fillStyle = 'rgba(200,205,230,0.35)'; ctx.fillRect(a, y + 20, w, 2);                    // its lit edge
+      for (let c = 0; c < 2; c++) {
+        const wx = a + 14 + c * (w - 40) / 1, lit = ((x0 >> 5) + r * 3 + c * 2) % 3 !== 0;
+        if (wx > b - 18) continue;
+        ctx.fillStyle = '#1a1c30'; ctx.fillRect(Math.round(wx) - 1, y + 3, 14, 16);
+        ctx.fillStyle = lit ? 'rgba(255,205,130,' + (0.8 + 0.1 * Math.sin(time * 1.1 + r + c)) + ')' : '#2d3355'; ctx.fillRect(Math.round(wx), y + 4, 12, 14);
+        if (lit) { ctx.fillStyle = 'rgba(255,190,110,0.18)'; ctx.fillRect(Math.round(wx) - 6, y + 2, 24, 20); }
+      }
+      ctx.strokeStyle = 'rgba(30,30,50,0.8)'; ctx.lineWidth = 1; ctx.beginPath();                 // the balcony rail
+      for (let x = a + 2; x < b; x += 5) { ctx.moveTo(x + 0.5, y + 12); ctx.lineTo(x + 0.5, y + 20); } ctx.moveTo(a, y + 12.5); ctx.lineTo(b, y + 12.5); ctx.stroke();
     }
-    // the broken parapet's cut ends
-    ctx.fillStyle = '#aab0c0'; ctx.fillRect(Math.round(a + 6), back, 4, top - back); ctx.fillRect(Math.round(b - 10), back, 4, top - back);
+    // the pool far below
+    g = ctx.createLinearGradient(0, poolY, 0, H); g.addColorStop(0, '#1f8fb0'); g.addColorStop(1, '#5fe2f5');
+    ctx.fillStyle = g; ctx.fillRect(a, poolY, w, H - poolY);
+    ctx.fillStyle = '#d9f6ff'; ctx.fillRect(a, poolY, w, 2);                                       // the pool's edge
+    ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = 'rgba(220,255,255,0.55)';
+    for (let i = 0; i < 9; i++) { const u = ((i * 37 + time * 20 * (i % 2 ? 1 : -1)) % 80 + 80) % 80 / 80; ctx.fillRect(Math.round(a + 4 + (w - 16) * u), poolY + 10 + (i % 4) * 18, 9, 2); }
+    ctx.globalCompositeOperation = 'source-over';
+    // shadow down the near side, so it reads as a drop
+    g = ctx.createLinearGradient(a, 0, a + 26, 0); g.addColorStop(0, 'rgba(0,0,0,0.55)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.fillRect(a, top, 26, H - top);
+    ctx.restore();
+    // the roof edges: a concrete lip either side
+    ctx.save();
+    for (const [e0, e1, sd] of [[a, a + 10, -1], [b, b - 10, 1]]) {
+      ctx.fillStyle = '#d6d9e3'; ctx.beginPath(); ctx.moveTo(e1 - sd * 3, back); ctx.lineTo(e1 + sd * 2, back); ctx.lineTo(e0 + sd * 3, H); ctx.lineTo(e0 - sd * 5, H); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.beginPath(); ctx.moveTo(e1 + sd * 2, back); ctx.lineTo(e1 + sd * 4, back); ctx.lineTo(e0 + sd * 6, H); ctx.lineTo(e0 + sd * 3, H); ctx.closePath(); ctx.fill();
+    }
     ctx.restore();
   }
 }
+// Version 89: Tim, "the Seb fight at the end is super easy and I know he will be sad if it's not the toughest fight in
+// the game". Seb is now the hardest boss in the game: the most health (720, the next is 640), twice a normal boss's
+// poise, and three acts, each announced with a stop and a shock ring to jump:
+//   1. WHERE IS MY WALLET (full to two thirds): a three-punch combo (the third knocks you down), the rant (he gets
+//      health back unless you hit him out of it), the TV-pose leap.
+//   2. THE KNIFE BENDS (two thirds to a third): faster; RAMPAGE, a charge along his lane (jump it or step out of the
+//      lane; miss and he runs into the air-conditioning, dazed); the suitcase rain from the boss layer.
+//   3. FULL RAGE (the last third): red, faster again, poise up again; three leaps in a row, each landing a shock ring;
+//      EVERYBODY OUT, arms out in the TV pose then a shock ring across the roof; the
+//      rant now takes three hits to break. Once, near the end, NOT. CALM.: he gets a quarter of his health back.
+// His openings: a missed charge, the end of the three leaps (OUT OF BREATH), a broken rant.
+const SEB_HIT = (b, dmg, kd, kb, reach) => { const p = player;
+  if (!b.hitP && pHittable(22) && (p.x - b.x) * b.face > -12 && Math.abs(p.x - b.x) < (reach || 78) && Math.abs(p.y - b.y) < 30) { b.hitP = true; hitP(b, dmg, b.face, kd, kb); return true; } return false; };
 function magSebBoss(b, dt, rage) {
-  const p = player, dx = Math.abs(p.x - b.x);
+  const p = player, dx = Math.abs(p.x - b.x), dy = Math.abs(p.y - b.y);
   const faceP = () => { if (Math.abs(p.x - b.x) > 8) b.face = Math.sign(p.x - b.x); };
-  if (!b.bent && b.hp < b.maxHp * 0.5) { b.bent = true; popWord(b.x, b.y, 220, 'THE KNIFE BENDS!', true); say(b, "...It's a butter knife.", 2.2, true); }
+  if (!b.sebInit) { b.sebInit = true; b.act = 1; b.poise = b.poiseMax = 92; b.baseSpeed = b.def.speed; b.chargeCd = 2; b.poseCd = 0; }
+  // the acts
+  const frac = b.hp / b.maxHp;
+  const actUp = (n, word, line) => { b.act = n; b.state = 'mwind2'; b.t = 0; b.vx = b.vy = 0; b.inv = 1.4; b.atk = null; b.hitP = false;
+    popWord(b.x, b.y, 230, word, true); say(b, line, 2.2, true); sfx('special'); addShake(7); b.magP2 = true; b.magRainCd = 2.5; };
+  if (b.act === 1 && frac < 0.66 && !/Wind$|^sc|^charge|^leap|^mguard|^mcounter|^mwind2/.test(b.state)) { actUp(2, 'THE KNIFE BENDS!', "...It's a BUTTER knife. FINE."); b.poise = b.poiseMax = 110; return true; }
+  if (b.act === 2 && frac < 0.33 && !/Wind$|^sc|^charge|^leap|^mguard|^mcounter|^mwind2/.test(b.state)) { actUp(3, 'FULL RAGE!', 'NOBODY. LEAVES. THIS. ROOF.'); b.poise = b.poiseMax = 135; b.poseCd = 3; return true; }
+  if (b.act === 3 && !b.lastStand && frac < 0.12 && b.state !== 'mwind2') {
+    b.lastStand = true; b.hp = Math.round(b.maxHp * 0.25); b.inv = 1.6; b.state = 'mwind2'; b.t = 0; b.vx = b.vy = 0;
+    popWord(b.x, b.y, 240, 'NOT. CALM.', true); say(b, "I'VE HAD WORSE IN THE ARMY!", 2.2, true); sfx('special'); addShake(9); return true;
+  }
+  b.def.speed = b.baseSpeed * (b.act === 3 ? 1.45 : b.act === 2 ? 1.2 : 1);
+  if (b.act === 3 && chance(dt * 18)) parts.push({ k: 'ring', x: b.x + rand(-14, 14), y: b.y, z: rand(20, 90), face: 1, t: 0, life: 0.35, col: '255,60,40' });   // red rage
+  if (b.poseCd > 0) b.poseCd -= dt; if (b.chargeCd > 0) b.chargeCd -= dt;
   switch (b.state) {
     case 'idle': case 'walk': {
-      if (b.cool > 0 || !playerTargetable()) return false;
-      if (chance(dt * (rage ? 0.4 : 0.25))) { b.state = 'rantWind'; b.t = 0; b.vx = b.vy = 0; faceP(); return true; }
-      if (dx > 160 && dx < 560 && chance(dt * 1.2)) { b.state = 'leapWind'; b.t = 0; b.vx = b.vy = 0; faceP(); popWord(b.x, b.y, 190, '!', true); return true; }
+      // decide just before the boss brain would (it picks its plain punch the moment his cooldown runs out)
+      if (b.cool - dt * 1.5 > 0 || !playerTargetable()) return false;
+      const go = (st, extra) => { b.state = st; b.t = 0; b.vx = b.vy = 0; faceP(); b.hitP = false; if (extra) extra(); return true; };
+      if (b.act === 3 && b.poseCd <= 0) return go('poseWind', () => { b.poseCd = rand(11, 14); popWord(b.x, b.y, 220, 'EVERYBODY OUT!', true); say(b, 'GET. OFF. MY. ROOF.', 1.8, true); });
+      if (b.act >= 2 && b.chargeCd <= 0 && dx > 140 && dy < 40 && chance(0.6)) return go('chargeWind', () => { b.chargeCd = rand(4, 6); popWord(b.x, b.y, 200, 'RAMPAGE!', true); });
+      if (chance(b.act === 3 ? 0.16 : 0.1)) return go('rantWind');
+      if (dx > 160 && dx < 560 && chance(b.act === 3 ? 0.6 : 0.4)) return go('leapWind', () => { b.leaps = b.act === 3 ? 3 : 1; popWord(b.x, b.y, 190, '!', true); });
+      if (dx < 110 && dy < 30 && chance(b.act === 1 ? 0.6 : 0.8)) return go('scWind');
       return false;
     }
-    case 'rantWind': b.vx = b.vy = 0; if (b.t > 0.4) { b.state = 'rant'; b.t = 0; b.rantAt = time; say(b, pick(['MY WALLET!!', 'WHO TOOK IT?!', 'I AM CALM!!']), 1.8, true); popWord(b.x, b.y, 200, 'RANTING!', true); } return true;
+    // the three-punch combo: two quick ones, then the haymaker
+    case 'scWind': b.vx = b.vy = 0; if (b.t > 0.32 * D().wind) { b.state = 'sc1'; b.t = 0; b.hitP = false; sfx('swing'); } return true;
+    case 'sc1': case 'sc2': b.vx = b.face * 60; b.vy = 0; if (b.t > 0.06) SEB_HIT(b, 7, false, 120);
+      if (b.t > 0.26) { b.state = b.state === 'sc1' ? 'sc2' : 'sc3w'; b.t = 0; b.hitP = false; sfx('swing'); } return true;
+    case 'sc3w': b.vx = b.vy = 0; if (b.t > 0.22) { b.state = 'sc3'; b.t = 0; b.hitP = false; say(b, pick(['WALLET!', 'GIVE IT BACK!', 'HAVE THAT!']), 0.9, true); } return true;
+    case 'sc3': b.vx = b.face * 140; b.vy = 0; if (b.t > 0.06 && SEB_HIT(b, 14, true, 460, 92)) addShake(6);
+      if (b.t > 0.34) { b.state = 'rest'; b.t = 0; b.cool = b.act === 3 ? 0.35 : 0.6; } return true;
+    // the rant: he gets health back unless you hit him out of it (three hits in full rage)
+    case 'rantWind': b.vx = b.vy = 0; if (b.t > 0.4) { b.state = 'rant'; b.t = 0; b.rantAt = time; b.rantHits = 0; b.lastHurt = b.hurtAt; say(b, pick(['MY WALLET!!', 'WHO TOOK IT?!', 'I AM CALM!!', 'I CHECKED MY POCKETS!!']), 1.8, true); popWord(b.x, b.y, 200, 'RANTING!', true); } return true;
     case 'rant':
-      b.vx = b.vy = 0; b.hp = Math.min(b.maxHp, b.hp + b.maxHp * 0.03 * dt);
-      if (b.hurtAt != null && b.hurtAt > b.rantAt) { bDaze(b, 1.8, 'SNAP OUT OF IT!'); return true; }
-      if (b.t > 2.2) { b.state = 'rest'; b.t = 0; b.cool = 1.2; }
+      b.vx = b.vy = 0; b.hp = Math.min(b.maxHp, b.hp + b.maxHp * 0.035 * dt);
+      if (b.hurtAt != null && b.hurtAt !== b.lastHurt && b.hurtAt > b.rantAt) { b.lastHurt = b.hurtAt; b.rantHits++; }
+      if (b.rantHits >= (b.act === 3 ? 3 : 1)) { bDaze(b, 1.8, 'SNAP OUT OF IT!'); return true; }
+      if (b.t > 2.4) { b.state = 'rest'; b.t = 0; b.cool = 1.0; }
       return true;
-    case 'leapWind': b.vx = b.vy = 0; faceP(); if (b.t > 0.5) { b.state = 'leap'; b.t = 0; b.vz = 620; b.z = 1; b.vx = b.face * Math.min(560, dx * 1.4 + 120); sfx('swing'); say(b, pick(['WAAAAH!', 'HUP!']), 1.2, true); } return true;
+    // the TV-pose leap (three in a row in full rage, a shock ring on each landing)
+    case 'leapWind': b.vx = b.vy = 0; faceP(); if (b.t > (b.leaps < 3 && b.act === 3 ? 0.28 : 0.5)) { b.state = 'leap'; b.t = 0; b.vz = 640; b.z = 1; b.vx = b.face * Math.min(580, dx * 1.4 + 120); sfx('swing'); say(b, pick(['WAAAAH!', 'HUP!', 'COME HERE!']), 1, true); } return true;
     case 'leap':
       b.vz -= 1500 * dt; b.z = Math.max(0, b.z + b.vz * dt); b.x = clamp(b.x + b.vx * dt, cam.x + 40, cam.x + W - 40);
-      if (b.z <= 0 && b.t > 0.2) { b.z = 0; if (S.gaps) { const g = magInGap(b.x, -2); if (g) b.x = b.vx > 0 ? g[1] + 14 : g[0] - 14; } b.vx = 0; addShake(5); b.state = 'rest'; b.t = 0; b.cool = 0.8;
-        if (Math.abs(p.x - b.x) < 90 && Math.abs(p.y - b.y) < 40 && canBeHit(p) && p.z < 20) { applyHit(b, p, { dmg: 12, kd: true, kb: 300 }, Math.sign(p.x - b.x) || 1); } }
+      if (b.z <= 0 && b.t > 0.2) { b.z = 0; if (S.gaps) { const g = magInGap(b.x, -2); if (g) b.x = b.vx > 0 ? g[1] + 14 : g[0] - 14; } b.vx = 0; addShake(6); dust(b.x, b.y, 12, 80); sfx('heavy');
+        if (Math.abs(p.x - b.x) < 90 && dy < 40 && pHittable(20)) hitP(b, 13, Math.sign(p.x - b.x) || 1, true, 320);
+        if (b.act === 3) b.fx.push({ k: 'shock', x: b.x, y: b.y, r: 24, t: 0, life: 0.75 });
+        b.leaps = (b.leaps || 1) - 1;
+        if (b.leaps > 0) { b.state = 'leapWind'; b.t = 0; faceP(); }
+        else if (b.act === 3) bDaze(b, 1.6, 'OUT OF BREATH!', '...hang on...');
+        else { b.state = 'rest'; b.t = 0; b.cool = 0.8; } }
       return true;
+    // RAMPAGE: a charge along his lane
+    case 'chargeWind':
+      b.vx = b.vy = 0; faceP(); b.lane = b.y; if (chance(dt * 30)) dust(b.x - b.face * 10, b.y, 2, 40);
+      if (b.t > 0.75 * D().wind) { b.state = 'charge'; b.t = 0; b.hitP = false; sfx('swing'); say(b, 'RAAAAAH!', 1, true); }
+      return true;
+    case 'charge': {
+      b.vx = b.face * (b.act === 3 ? 600 : 520); b.vy = 0; b.y = b.lane;
+      if (!b.hitP && pHittable(24) && Math.abs(p.x - b.x) < 46 && Math.abs(p.y - b.y) < 26) { b.hitP = true; hitP(b, 15, b.face, true, 520); popWord(p.x, p.y, 160, 'FLATTENED!', false); }
+      const edge = b.face > 0 ? b.x > cam.x + W - 50 : b.x < cam.x + 50;
+      if (edge || b.t > 1.5) { b.vx = 0; b.x = clamp(b.x, cam.x + 50, cam.x + W - 50); addShake(8); sfx('heavy');
+        if (b.hitP) { b.state = 'rest'; b.t = 0; b.cool = 0.6; } else bDaze(b, 1.9, 'THE AIR CON!', pick(['...who put that there.', 'Ow.'])); }
+      return true;
+    }
+    // EVERYBODY OUT: arms out, the red light on, then a shock ring right across the roof
+    case 'poseWind':
+      b.vx = b.vy = 0; if (chance(dt * 24)) parts.push({ k: 'ring', x: b.x, y: b.y, z: 70, face: 1, t: 0, life: 0.4, col: '255,40,40' });
+      if (b.t > 1.2 * D().wind) { b.state = 'pose'; b.t = 0; addShake(12); sfx('boom'); popWord(b.x, b.y, 200, '! JUMP !', true);
+        b.fx.push({ k: 'shock', x: b.x, y: b.y, r: 20, t: 0, life: 1.4 }); }
+      return true;
+    case 'pose': b.vx = b.vy = 0; if (b.t > 0.6) b.fx.push({ k: 'shock', x: b.x, y: b.y, r: 20, t: 0, life: 1.4 }), b.state = 'rest', b.t = 0, b.cool = 0.9; return true;
   }
   return false;
 }
