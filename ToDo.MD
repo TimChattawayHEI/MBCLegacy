@@ -526,6 +526,12 @@ Tim's feedback on V88b: "the level joins are still terrible. It should be one lo
 - [x] Proper jabs in uniform for Seb, Marc, Byron, Sam, Pearcy and Thet, and a quick snap kick for Ash (kicks only), all with their chests to the camera (`tools/v86/ART_LOG.md`)
 - [x] The test bot walks over to Byron when he passes (it used to miss him) and strips Tim through the game's own strip on a timer (the knockdowns only landed in some waves), so the stag and pants checks don't fail at random any more
 
+### Version 91 (2 December): the lads' ending pages
+- [x] A painted comic page for four lads' endings, in the same Meshy style and from the same lad cards as the chapter pages (`tools/v91/endings.py`, `web/bg/comic/pages/x<lad>_0.png`): Seb strolling off a casino's red carpet arm in arm with glamorous women covering him in kisses; Byron refereeing a cup final in a packed floodlit stadium (plain red against plain white, no real club badges); Pearcy fronting his band on a big stage, tin of lager in the air; Sam asleep in a deckchair on the beach while his family build a sandcastle round his feet
+- [x] Each page shows before that lad's WHERE ARE THEY NOW? card, at the end of a run (yours, and your mate's online) and when you read his ending again on the wall at the Harvest Moon (`tools/v91/endings.js`). A lad with no page goes straight to his card as before
+- [ ] Tim: rewrite the four placeholder captions (`ENDING_PAGES` in `tools/v91/endings.js`) and write the ending lines in `ENDINGS` (`tools/v71/v71.js`); the cards still say To be continued...
+- [ ] Tim: ideas for Tim, Kelly, Marc, Ash and Thet's ending pages
+
 ## Carried over from the build plan
 
 ### Firebase rules (Tim to paste, from the README)
