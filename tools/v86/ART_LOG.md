@@ -154,3 +154,9 @@ Old character 211d7028 (Shot Girl v2) and its f_* tries 752ed5fb.. are not used.
 Every join on the six stages (`tools/v64/img/mag_*/bandN.webp`), then narrower bands over what was left: mag_check band2b (BAND 340, the
 street climbing steps onto the terrace) and edge2, mag_strip edge1 and edge1b, mag_kelly edge1, mag_tim edge2, mag_roof band1b (no second
 upside-down house). All listed in "patches" in `tools/v64/stages.json`.
+
+## Version 90: jabs in uniform, Seb's card, Seb's hill
+Rows named u_jab3 (u_jab4 where the first take failed), east, v3 from each lad's uniform stance (Seb and Marc: their uniform frames; the others: frame 0 of their u_idle, cut with the workbench):
+Seb 2086de59 u_jab3 6fcdfcde, Marc 7982ce41 u_jab3 4f0c9447, Byron a636f174 u_jab3 cf4862cf, Sam 45e443d5 u_jab3 6685197c, Pearcy 4850e63d u_jab4 00b0adb8 (u_jab3 barely punched),
+Thet 8b1e32af u_jab4 0371b124 (u_jab3 turned his back), Ash 46901346 u_jab3 3fb61a6d (a snap kick; frame 4 has a hit flash, so his jab plays frames 1-3, 5, 6-8).
+Seb's boss card: Meshy, tools/v86/bosscards.py (stubble, not a beard). Seb's hill: band at raw x 3580 (HB 380) painted with CHURROS, INK and EL LORO.

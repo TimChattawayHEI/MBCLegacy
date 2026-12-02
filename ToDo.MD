@@ -477,9 +477,9 @@ Byron's stag do, June 2012: a new chapter between Nightlife 2006 and Carp Diem. 
 - [x] Uniform sheets for the other five lads: Byron, Pearcy, Sam, Thet, Ash (V88), so all nine lads have one
 - [x] Tim's blazer-off and shirt-off looks (V88): two more full sheets, `timb` (shirt and tie) and `tims` (bare-chested), so the strip-down goes uniform, shirt and tie, bare chest, pants
 - [x] Trophies: AS SEEN ON TV, DOUBLE FARE, WHERE'S THE STAG?, LOST PROPERTY, BARE MINIMUM, MC MISTRE (V88)
-- [ ] The taxi rank and the MC clash as pub cabinets
+- [x] The taxi rank and the MC clash as pub cabinets (V90, see below)
 - [x] Boss card art for the Rep, the Crawl Leader, the Headmaster, MC Ego and the Head of Security (V88)
-- [ ] Seb's boss card (Meshy's sign-in ran out half way: `meshy auth login`, then `python3 tools/v86/bosscards.py --make`, then add `'SEB (RAGING)': 'mseb'` to BOSS_ART in mag2012.js)
+- [x] Seb's boss card (V90)
 - [x] The chapter's own music (V88): seven PixelLab tracks (a stage theme each, plus a Magaluf boss theme), made into loops and wired in (`MAG_MUSIC`, `tools/v88/music.json`)
 - [ ] Tim: download the seven loops from the PixelLab music library into `web/music/v88/` (names and file names in `tools/v88/MUSIC.md`). PixelLab's file host is blocked from Claude's sessions. Until each file is there, its stage plays the track it had before
 - [ ] Once the files are in: match their loudness to the Version 85 tracks, and find the first beat of Kelly's track so the MC clash's beat ring follows it
@@ -492,7 +492,7 @@ Byron's stag do, June 2012: a new chapter between Nightlife 2006 and Carp Diem. 
 - [x] School uniform sheets for all nine lads: `timu`, `sebu`, `kellyu`, `marcu`, `byronu`, `samu`, `pearcyu`, `thetu`, `ashu` (`tools/v85/lad_sheet.py`, rows in `tools/v85/src/<lad>u`). Byron's stag cameo walks past in his too. The lads wear them on the night stages of Magaluf, and everywhere once OUTFIT is set to SCHOOL UNIFORM (in settings, after finishing the chapter). A lad in uniform still draws his weapon
 - [x] Boss intro cards: the Rep, the Crawl Leader, the Headmaster, MC Ego, the Head of Security
 - [x] Every lad's special and second move redrawn in uniform (V88), so nobody flashes out of it any more
-- [ ] The jabs kept turning the lads' backs to the camera, so most of them reuse the cross as the jab (only Tim and Kelly have their own). Re-roll a proper jab if it looks samey
+- [x] The jabs kept turning the lads' backs to the camera, so most of them reused the cross as the jab: all seven now have their own (V90)
 - [ ] Tim: the uniforms on a phone, and the neon (too strong, too weak?)
 
 ### Version 88b (30 November): Tim's bug list from playing Magaluf on his phone
@@ -518,6 +518,13 @@ Tim's feedback on V88b: "the level joins are still terrible. It should be one lo
 - [x] Tim: "Kelly's level still has cuts". Six cuts in the bar (the counter and the dance floor stepping) repainted with bands (`tools/v89/scene.py --band`), this time with no lettering allowed in a repaint (the first try wrote nonsense on the signs: HAPZY HITS, KARAKA), so the new neon there is pictures (stars, music notes, cocktail glasses, beer mugs); four narrow repaints went over the signs the band edges had sliced
 - [ ] Tim: play Seb's fight and say if it's hard enough (or too hard): the numbers are at the top of `magSebBoss` in `tools/v86/mag2012.js`
 - [ ] Tim: walk every stage on a phone and say where the painting still jars
+
+### Version 90 (2 December): polish
+- [x] Seb's boss card: furious in his uniform, stubble (not a beard), the butter knife (`tools/v86/bosscards.py`, `BOSS_ART['SEB (RAGING)']`), so every Magaluf boss now has intro art
+- [x] Seb's hill had the same three places twice (Kebab House, Pizza King, Magaluf Club near the start and again near the end): the second run repainted as a churros stand, an INK tattoo parlour and EL LORO, a late bar with a neon parrot (`tools/v89/scene.py --band` now takes `NAMES=` for the places to paint)
+- [x] Two new cabinets in the Harvest Moon, past the jukebox (the pub is wider for them), each with its own board (`tools/v90/cabinets.js`). THE TAXI RANK (Tim, in his pants, 4am on the seafront): flag cabs as they pass, OFF DUTY ones never stop, then stop the fare needle in the driver's green band (cheaper scores more, under it he drives off, over it is DOUBLE FARE), clean deals in a row multiply, 90 seconds to get the lads home. THE MC CLASH (Kelly as MC Mistre against MC Ego in the bar): hit the blue beats as they reach the ring (PERFECT or GOOD), keep quiet through Ego's red bars or you're HECKLED, hits in a row multiply, fill the crowd and Ego is BOOED OFF, the beat speeds up over 70 seconds. They open when you finish Down to Your Pants and Billy No Mates
+- [x] Proper jabs in uniform for Seb, Marc, Byron, Sam, Pearcy and Thet, and a quick snap kick for Ash (kicks only), all with their chests to the camera (`tools/v86/ART_LOG.md`)
+- [x] The test bot walks over to Byron when he passes (it used to miss him) and strips Tim through the game's own strip on a timer (the knockdowns only landed in some waves), so the stag and pants checks don't fail at random any more
 
 ## Carried over from the build plan
 

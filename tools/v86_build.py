@@ -51,6 +51,13 @@ T3_SWAPS = [
      "light: [1.15, 0.85, 1.05] } },\n    { id: 'mag2012', name: 'MAGALUF 2012', keys: ROUTE.slice(iM, iC), mood: { world: [1.08, 0.92, 1.05], sky: [0.95, 0.8, 1.15], fog: 0x2a0a3a, light: [1.2, 0.9, 1.0] } },\n"),
 ]
 PAGE_ONLY = [
+    # Version 90: the Magaluf cabinets (tools/v90/cabinets.js) in the pub's lists, and a wider room for them
+    ('pub width', "const PUB_W = 3300, PUB_FLOOR = 400;", "const PUB_W = 3640, PUB_FLOOR = 400;   /* Version 90: 3300 until the Magaluf cabinets */"),
+    ('pub games', "const PUB_GAMES = ['darts', 'fruit', 'pens', 'golf', 'awake', 'kiss', 'kebab', 'snake'];", "const PUB_GAMES = ['darts', 'fruit', 'pens', 'golf', 'awake', 'kiss', 'kebab', 'snake', 'taxi', 'mc'];"),
+    ('pub chalkboards', "  for (const id of ['darts', 'fruit', 'pens', 'golf', 'awake', 'kiss', 'kebab', 'snake']) { const c = pubChalkX(id)", "  for (const id of ['darts', 'fruit', 'pens', 'golf', 'awake', 'kiss', 'kebab', 'snake', 'taxi', 'mc']) { const c = pubChalkX(id)"),
+    ('pub chalk text', "  for (const id of ['darts', 'fruit', 'pens', 'golf', 'awake', 'kiss', 'kebab', 'snake']) pubChalkText(id);", "  for (const id of ['darts', 'fruit', 'pens', 'golf', 'awake', 'kiss', 'kebab', 'snake', 'taxi', 'mc']) pubChalkText(id);"),
+    ('pub cabinets', "  for (const id of ['pens', 'golf', 'awake', 'kiss', 'kebab', 'snake']) {\n    const o = PUB_OBJ.find(o => o.id === id); if (!cab) break;", "  for (const id of ['pens', 'golf', 'awake', 'kiss', 'kebab', 'snake', 'taxi', 'mc']) {\n    const o = PUB_OBJ.find(o => o.id === id); if (!cab) break;"),
+    ('pub marquees', "  for (const id of ['pens', 'golf', 'awake', 'kiss', 'kebab', 'snake']) {\n    const o = PUB_OBJ.find(o => o.id === id), x = o.x - cx;", "  for (const id of ['pens', 'golf', 'awake', 'kiss', 'kebab', 'snake', 'taxi', 'mc']) {\n    const o = PUB_OBJ.find(o => o.id === id), x = o.x - cx;"),
     ('outfit row', "    { id: 'light', label: 'LIGHTING', val: settings.light === 'low' ? 'LOW' : 'FULL' },\n  ].filter(r => (!r.touch || touchUI || (r.id === 'buzz' && canBuzz())) && (!r.voice || voxCan()));",
      "    { id: 'light', label: 'LIGHTING', val: settings.light === 'low' ? 'LOW' : 'FULL' },\n"
      "    { id: 'outfit', label: 'OUTFIT', val: settings.outfit === 'uniform' ? 'SCHOOL UNIFORM' : 'USUAL', unl: true },   // Version 88: unlocked by finishing Magaluf 2012\n"
@@ -102,7 +109,8 @@ start, end = '// V86 js start', '// V86 js end'
 auto = 'const MAG_LIGHT_AUTO = ' + json.dumps(json.load(open(os.path.join(ROOT, 'tools', 'v86', 'lights.json'))), separators=(',', ':')) + ';   // tools/v86/lights.py\n'
 block = (start + '\n' + auto + read(os.path.join(ROOT, 'tools', 'v86', 'mag2012.js')).rstrip('\n') + '\n'
          + read(os.path.join(ROOT, 'tools', 'v86', 'maglight.js')).rstrip('\n') + '\n'
-         + read(os.path.join(ROOT, 'tools', 'v89', 'alive.js')).rstrip('\n') + '\n' + end + '\n')   # Version 89: the Magaluf stages' moving scenery
+         + read(os.path.join(ROOT, 'tools', 'v89', 'alive.js')).rstrip('\n') + '\n'
+         + read(os.path.join(ROOT, 'tools', 'v90', 'cabinets.js')).rstrip('\n') + '\n' + end + '\n')   # Version 90: the taxi rank and MC clash cabinets   # Version 89: the Magaluf stages' moving scenery
 if start in s: a = s.index(start); b = s.index(end) + len(end) + 1; s = s[:a] + block + s[b:]
 else: k = s.index('// V72 js end\n') + len('// V72 js end\n'); s = s[:k] + block + s[k:]
 open(PAGE, 'w', encoding='utf-8').write(s)

@@ -167,9 +167,11 @@ def band(stage, x, hb=None):
               "Keep the painted left and right parts exactly as they are, pixel for pixel, and paint the grey band so the left part carries on into the right part as one continuous scene: "
               "every building, wall, roof line, parapet, kerb, pavement line, floor and the sky continuing smoothly across, at the same height and in the same perspective, in exactly the same style. "
               + SCENES[stage]['look'] + "No people standing on the ground, nothing grey left. "
-              "IMPORTANT: do not write any letters, words or numbers anywhere in the grey band. Any neon sign you paint there is a picture only "
-              "(a cocktail glass, a star, a beer mug, a music note, a palm tree). Where the edge of the grey band cuts through an existing sign, "
-              "do not continue that sign: paint plain wall, shelves or lights there instead.")
+              + (("In the grey band paint these places, side by side, each with its own neon sign reading exactly its name and nothing else: " + os.environ['NAMES'] + ". "
+                  "No other words anywhere in the grey band, and none of the places or signs from the left or right parts again. ") if os.environ.get('NAMES') else
+                 "IMPORTANT: do not write any letters, words or numbers anywhere in the grey band. Any neon sign you paint there is a picture only "
+                 "(a cocktail glass, a star, a beer mug, a music note, a palm tree). ")
+              + "Where the edge of the grey band cuts through an existing sign, do not continue that sign: paint plain wall, shelves or lights there instead.")
     best = None
     for t in range(int(os.environ.get('TRIES', 4))):
         im = meshy_free(stage + '_89', 'band%d_%d' % (x, t), prompt, [cp])
