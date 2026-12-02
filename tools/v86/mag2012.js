@@ -484,7 +484,7 @@ setTimeout(() => Object.assign(ORP_HOW_SHORT, { 'POOL OLYMPICS': 'Knock them dow
 
 // ---------------------------------------------------------------- trophies (Version 88; the list is declared further down the page)
 // Version 88: the bosses' intro cards (tools/v86/bosscards.py). Seb's card is still to paint.
-Object.assign(BOSS_ART, { 'THE REP': 'mrep', 'THE CRAWL LEADER': 'mcrawl', 'THE HEADMASTER': 'mhead', 'MC EGO': 'mmc', 'HEAD OF SECURITY': 'msecboss' });
+Object.assign(BOSS_ART, { 'THE REP': 'mrep', 'THE CRAWL LEADER': 'mcrawl', 'THE HEADMASTER': 'mhead', 'MC EGO': 'mmc', 'HEAD OF SECURITY': 'msecboss', 'SEB (RAGING)': 'mseb' });
 const MAG_ACH = [
   { id: 'cmag', name: 'Lost Property', what: 'Finish Magaluf 2012', tab: 2000 },
   { id: 'mtv', name: 'As Seen on TV', what: 'Pull in 100,000 viewers on the strip', tab: 2000 },

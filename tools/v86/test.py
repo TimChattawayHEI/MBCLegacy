@@ -70,6 +70,10 @@ with sync_playwright() as pw:
             seen.add(k); time.sleep(0.5); shot('at_' + k.replace(':', '_') + '.png'); print('  at', k, ev("player.def.id + (player.spForm ? '/' + player.spForm : '')"))
         for name, js in probes.items():
             if not flags[name] and ev(js): flags[name] = True; time.sleep(0.15); shot(name + '.png'); print('  saw', name)
+        # Byron's walk-past: go and look, as a player would (he only counts when you get near him)
+        ev("{ const b = S && S.stagNpc; if (b && !b.spotted && !b.remove && mode === 'play') { player.x += clamp(b.x - player.x, -60, 60); player.y += clamp(b.y - player.y, -30, 30); } } 0")
+        # Tim's clothes: one piece off every second and a half through the game's own strip (the knockdowns below only land in some waves)
+        ev("{ if (S && S.key === 'mag_tim' && S.clothes > 0 && mode === 'play' && (!window.__stripT || time - window.__stripT > 1.5)) { window.__stripT = time; magStrip(player, MAG_ARMOUR, true); } } 0")
         if ev("!!(S && ((S.key === 'mag_tim' && S.clothes > 0) || (S.key === 'mag_seb' && !player.rage)) && S.wave && !S.wave.event)"):
             ev("{ const f = foes.find(o => canBeHit(o)); if (f) { player.inv = 0; applyHit(f, player, { dmg: 40, kd: true, kb: 60 }, 1); } if (S.key === 'mag_seb') S.rage = Math.min(1, (S.rage || 0) + 0.1); } 0")   # get Tim down to his pants
         time.sleep(0.25 if r.startswith('fight') else 0.12)

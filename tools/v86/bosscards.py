@@ -11,7 +11,7 @@ NEW = {
     'mcrawl': (['mcrawl'], 'a pub crawl leader on a party strip: a bright orange crew T-shirt, a backwards cap, a big orange flag on a pole over his shoulder, shouting'),
     'mhead': (['mhead'], 'a nightclub owner dressed as a strict old headmaster for school disco night: a black academic gown, a mortarboard hat, half-moon glasses, a wooden ruler, a furious glare'),
     'mmc': (['mmc'], 'a cocky 2012 bar MC: a tall quiff with frosted tips, big white sunglasses pushed up on his head, a neon green vest top, a gold chain, a radio microphone held to his mouth, a smug grin'),
-    'mseb': (['mseb'], 'a furious man in school uniform fancy dress at 4am: a navy blazer, white shirt, loose striped tie, short ginger-brown hair and beard, both arms flung out wide, shouting, a small silver butter knife in one hand'),
+    'mseb': (['mseb'], 'a furious man in school uniform fancy dress at 4am: a navy blazer, white shirt, loose striped tie, short ginger-brown hair and light stubble (no beard), both arms flung out wide, shouting, a small silver butter knife in one hand'),
     'msecboss': (['msec'], 'a huge hotel head of security: shaved head, a black polo shirt with SECURITY in yellow, an earpiece, a radio on his belt, arms folded, a cold stare'),
 }
 b65.CARDS.update(NEW)
