@@ -110,7 +110,8 @@ auto = 'const MAG_LIGHT_AUTO = ' + json.dumps(json.load(open(os.path.join(ROOT, 
 block = (start + '\n' + auto + read(os.path.join(ROOT, 'tools', 'v86', 'mag2012.js')).rstrip('\n') + '\n'
          + read(os.path.join(ROOT, 'tools', 'v86', 'maglight.js')).rstrip('\n') + '\n'
          + read(os.path.join(ROOT, 'tools', 'v89', 'alive.js')).rstrip('\n') + '\n'
-         + read(os.path.join(ROOT, 'tools', 'v90', 'cabinets.js')).rstrip('\n') + '\n' + end + '\n')   # Version 90: the taxi rank and MC clash cabinets   # Version 89: the Magaluf stages' moving scenery
+         + read(os.path.join(ROOT, 'tools', 'v90', 'cabinets.js')).rstrip('\n') + '\n'
+         + read(os.path.join(ROOT, 'tools', 'v91', 'endings.js')).rstrip('\n') + '\n' + end + '\n')   # Version 91: the ending pages   # Version 90: the taxi rank and MC clash cabinets   # Version 89: the Magaluf stages' moving scenery
 if start in s: a = s.index(start); b = s.index(end) + len(end) + 1; s = s[:a] + block + s[b:]
 else: k = s.index('// V72 js end\n') + len('// V72 js end\n'); s = s[:k] + block + s[k:]
 open(PAGE, 'w', encoding='utf-8').write(s)
